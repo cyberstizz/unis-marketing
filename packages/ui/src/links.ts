@@ -29,3 +29,15 @@ export const UNIS_LINKS = {
 export function helpLink(id: string): string {
   return `${UNIS_LINKS.help}#${id}`;
 }
+
+/**
+ * Unis's social profiles (marketing item 19). Shown in the footer of both
+ * sites and listed in the structured data Google reads (StructuredData). The
+ * app's Coming soon page and index.html carry the same four: keep them alike.
+ */
+export const UNIS_SOCIAL = [
+  { label: "Instagram", href: "https://www.instagram.com/joinunis" },
+  { label: "TikTok", href: "https://www.tiktok.com/@joinunis6" },
+  { label: "X", href: "https://x.com/joinunis" },
+  { label: "YouTube", href: "https://www.youtube.com/@joinunis" },
+] as const;

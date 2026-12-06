@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { StructuredData } from "@unis/ui";
 
 const DESCRIPTION =
   "Get heard where you live. Win your neighborhood. Get paid every time your supporters listen. Unis is a hyper-local music platform opening soon in Harlem.";
@@ -52,6 +53,8 @@ export default function RootLayout({
           href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap"
         />
         <link rel="preload" as="image" href="/hero-artist-poster.jpg" />
+        {/* Site name, logo and social profiles for Google (marketing item 17) */}
+        <StructuredData site="artists" />
       </head>
       <body>{children}</body>
     </html>

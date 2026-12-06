@@ -29,4 +29,7 @@ export { VideoFeature } from "./components/VideoFeature";
 export { VersusTable, type VersusRow } from "./components/VersusTable";
 export { FaqList, type FaqItem } from "./components/FaqList";
 
-export { UNIS_LINKS, helpLink } from "./links";
+export { UNIS_LINKS, UNIS_SOCIAL, helpLink } from "./links";
+
+// Search (marketing item 17)
+export { StructuredData } from "./components/StructuredData";

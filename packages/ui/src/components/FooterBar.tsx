@@ -1,4 +1,4 @@
-import { UNIS_LINKS } from "../links";
+import { UNIS_LINKS, UNIS_SOCIAL } from "../links";
 import { Logo } from "./Logo";
 
 type FooterLink = { label: string; href: string };
@@ -43,6 +43,19 @@ export function FooterBar({ site, groups }: FooterBarProps) {
               Unis is a hyper-local music platform built in Harlem. Where music
               lives. Where you live.
             </p>
+            <nav aria-label="Unis on social media" className="flex flex-wrap gap-x-5 gap-y-2 mt-6">
+              {UNIS_SOCIAL.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[15px] text-text-secondary hover:text-white transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-[repeat(auto-fit,minmax(140px,1fr))] gap-8">
             {groups.map((group) => (
