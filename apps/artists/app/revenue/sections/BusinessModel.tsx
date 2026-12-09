@@ -14,9 +14,9 @@ const BLOCKS = [
   {
     number: "02",
     title: "Unis Plus",
-    pct: "40%",
-    sub: "of each subscription, after Stripe's fees",
-    body: "60% goes to artists: 15% to the subscriber's supported artist, 45% to the artists they played, by plays. Unis's 40% joins the Community Share pot.",
+    pct: "20%",
+    sub: "about $1.00 of each $4.99",
+    body: "Half ($2.50) goes to the subscriber's supported artist first. Of what's left after Stripe's fees, half ($1.00) goes to the artists they played, by plays, and the other half joins the Community Share pot.",
   },
   {
     number: "03",

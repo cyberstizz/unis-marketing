@@ -64,19 +64,19 @@ export function SpotifyComparison() {
             rows={[
               { label: "They pay Unis Plus", value: "$4.99/mo" },
               {
-                label: "Unis Plus: 15% to the artist they back",
-                value: "$0.67",
+                label: "Unis Plus: half to the artist they back",
+                value: "$2.50",
               },
               {
                 label: "Unis Plus by plays: 20 of their 320 are you",
-                value: "$2.02 × 6.25% = $0.13",
+                value: "$1.00 × 6.25% = $0.06",
               },
               {
                 label: "Supporter share of all 320 plays",
                 value: "15% of $3.20 = $0.48",
               },
             ]}
-            total="~$1.28"
+            total="~$3.04"
             totalLabel="Your take per month · this one fan"
           />
         </motion.div>
@@ -89,8 +89,8 @@ export function SpotifyComparison() {
           className="mt-12 text-center"
         >
           <p className="font-display font-semibold text-white tracking-[-0.03em] text-[clamp(28px,4vw,56px)] leading-[1.15] max-w-[22ch] mx-auto">
-            About{" "}
-            <span className="chrome-text">16x more</span> per dedicated fan.
+            More than{" "}
+            <span className="chrome-text">25x</span> as much per dedicated fan.
           </p>
           <p className="text-text-secondary text-body-lg mt-6 max-w-[60ch] mx-auto">
             Not because Unis is magic, but because a fan who backs you pays you
@@ -105,9 +105,10 @@ export function SpotifyComparison() {
           $0.003–$0.005. The Unis figures assume the month&rsquo;s Community
           Share works out to 1¢ per counted play (the help center&rsquo;s own
           example); the real value depends on what Unis earns each month and
-          will be lower in the early months. Unis Plus pays artists 60% of $4.99
-          after Stripe&rsquo;s fees, about $2.70: 15% (about $0.67) to the
-          artist the subscriber backs and 45% (about $2.02) by plays.
+          will be lower in the early months. &ldquo;More than 25x&rdquo; leaves the
+          Community Share out and counts only Unis Plus ($2.56) against
+          Spotify&rsquo;s highest figure ($0.10). Of each $4.99, half ($2.50)
+          goes to the artist the subscriber backs and $1.00 is shared by plays.
         </p>
       </div>
     </section>

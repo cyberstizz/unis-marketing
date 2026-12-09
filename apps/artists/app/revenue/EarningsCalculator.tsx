@@ -18,7 +18,7 @@ import {
   REVENUE_ASSUMPTIONS,
 } from "./math";
 
-/** Whole cents, rounded down, matching how the Unis app shows Plus amounts (67¢, $2.02). */
+/** Whole cents, rounded down, matching how the Unis app shows Plus amounts ($2.50, $1.00). */
 const centsDown = (dollars: number) => (Math.floor(dollars * 100 + 1e-9) / 100).toFixed(2);
 
 export function EarningsCalculator() {
@@ -90,8 +90,8 @@ export function EarningsCalculator() {
           <p className="text-text-secondary text-body-lg">
             Drag the sliders. Watch the number change. Every dollar below runs
             through the same rules the Unis platform uses: your 15% of each
-            supporter&rsquo;s monthly Community Share, 15% of every supporter&rsquo;s
-            Unis Plus fee plus 45% of Plus by plays, what you keep from song sales, and 10% of your direct
+            supporter&rsquo;s monthly Community Share, half of every supporter&rsquo;s
+            Unis Plus payment plus $1 of each one by plays, what you keep from song sales, and 10% of your direct
             referrals&rsquo; shares.
           </p>
         </motion.div>
@@ -390,7 +390,7 @@ function OutputPanel({
       {
         key: "plus",
         label: "Unis Plus",
-        detail: "15% from supporters on Plus + 45% by plays",
+        detail: "$2.50 per supporter on Plus + $1 shared by plays",
         amount: breakdown.plus,
         color: "var(--accent-violet-deep)",
       },

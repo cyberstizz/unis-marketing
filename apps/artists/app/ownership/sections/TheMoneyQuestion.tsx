@@ -19,12 +19,12 @@ const BLOCKS = [
   },
   {
     number: "02",
-    title: "Unis Plus splits 60/40.",
+    title: "Half of Unis Plus goes to the artist they back.",
     body: (
       <>
-        60% of each $4.99 subscription, after Stripe&rsquo;s fees, goes to
-        artists: 15% to the artist that subscriber supports and 45% to the
-        artists they played, by plays. Unis&rsquo;s 40% joins the
+        $2.50 of each $4.99 subscription goes to the artist that subscriber
+        supports. Of what&rsquo;s left after Stripe&rsquo;s fees, half ($1.00)
+        goes to the artists they played, by plays, and the other half joins the
         pot. That&rsquo;s how we fund the platform{" "}
         <em>without touching your ownership.</em>
       </>

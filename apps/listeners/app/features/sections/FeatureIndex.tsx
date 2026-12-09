@@ -78,7 +78,7 @@ const GROUPS: Group[] = [
       },
       {
         name: "Unis Plus",
-        text: "$4.99 a month, no ads. 15% goes to the artist you back no matter what, and 45% to the artists you play.",
+        text: "$4.99 a month, no ads. Half goes to the artist you back no matter what, and another $1 to the artists you play.",
         href: helpLink("plus-what"),
         link: "About Plus",
       },

@@ -83,8 +83,8 @@ function IncomeStackColumn() {
       tag: undefined as string | undefined,
     },
     {
-      label: "Unis Plus",
-      share: "60%",
+      label: "Your backers' Unis Plus",
+      share: "50%",
       color: "var(--accent-violet-deep)",
       delay: 0.5,
       h: "clamp(70px, 9vw, 120px)",

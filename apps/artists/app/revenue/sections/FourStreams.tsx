@@ -97,18 +97,18 @@ const STREAMS: Stream[] = [
   {
     number: "03",
     name: "Unis Plus",
-    tag: "60% of $4.99, after Stripe's fees · 15% supported + 45% by plays",
+    tag: "$2.50 of every $4.99 to the artist they back + $1.00 by plays",
     tagColor: "var(--accent-violet-deep)",
     headline: "Every Plus subscriber pays the artist they back, and the artists they play.",
     accent: "var(--accent-violet-deep)",
     what: (
       <>
         Unis Plus is the ad-free plan at $4.99 a month. Each month,{" "}
-        <strong className="text-white">60% of a subscriber&rsquo;s fee</strong>{" "}
-        after Stripe&rsquo;s fees (about $2.70) goes to artists: 15% (about
-        $0.67) to the artist they support, whatever they played, and 45% (about
-        $2.02) shared among the artists they played, by their counted plays. If
-        they played nobody, all of it goes to the artist they support.
+        <strong className="text-white">half of a subscriber&rsquo;s payment</strong>{" "}
+        ($2.50) goes to the artist they support, whatever they played. Of
+        what&rsquo;s left after Stripe&rsquo;s fees, half ($1.00) is shared among
+        the artists they played, by their counted plays. If they played nobody,
+        that goes to the artist they support too.
       </>
     ),
     compare: (
@@ -123,11 +123,11 @@ const STREAMS: Stream[] = [
       <>
         <div>A subscriber who supports you, and whose plays this month were 25% you:</div>
         <div>
-          $0.67 + $2.02 × 25% = <strong className="text-white">$1.18</strong>
+          $2.50 + $1.00 × 25% = <strong className="text-white">$2.75</strong>
         </div>
         <div className="pt-3 mt-3 border-t border-divider">
           40 subscribers like that →{" "}
-          <strong style={{ color: "var(--accent-violet-deep)" }}>$47/month</strong>.
+          <strong style={{ color: "var(--accent-violet-deep)" }}>$110/month</strong>.
         </div>
       </>
     ),

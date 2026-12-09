@@ -13,10 +13,11 @@
  *                          divided by counted plays. Each listener's slice
  *                          splits 15% to their supported artist, 10/5/2% up
  *                          their referral chain, 68% stays with Unis.
- *   Unis Plus ($4.99/mo)   60% of the fee after Stripe's fees (≈ $2.70) goes
- *                          to artists: 15% (≈ $0.67) to the subscriber's
- *                          supported artist whatever they played, 45%
- *                          (≈ $2.02) to the artists they played, by plays.
+ *   Unis Plus ($4.99/mo)   Half ($2.50) to the subscriber's supported artist,
+ *                          whatever they played. Of what's left after
+ *                          Stripe's fees (≈ $2.00), half ($1.00) to the
+ *                          artists they played, by plays; the other half
+ *                          joins the pot. Mirrors CommunityShareService.
  *   Audio ads (not live)   60% of the net from ads played with your songs.
  *
  * Nobody is paid per ad seen. Nothing is deducted from artists for songwriter
@@ -49,12 +50,10 @@ export function artistReceives(price: number): number {
 export const REVENUE_ASSUMPTIONS = {
   /** Unis Plus price per month. */
   plusPrice: 4.99,
-  /** Artists' 60% of one Plus subscription after Stripe's fees (help center: "$2.70"). */
-  plusArtistPool: 2.7,
-  /** Of that: 15% of the fee to the subscriber's supported artist, whatever they played. */
-  plusSupportedShare: 0.675,
-  /** And 45% of the fee shared among the artists they played, by plays. */
-  plusPlayedPool: 2.025,
+  /** Half of one Plus payment: to the subscriber's supported artist, whatever they played. */
+  plusSupportedShare: 2.5,
+  /** Shared among the artists they played, by plays (half of what's left after Stripe's fees). */
+  plusPlayedPool: 1,
   /** Most counted plays one listener can add in a month (50 a day). */
   maxCountedPlaysPerMonth: 1500,
   /** Assumed net per filled audio ad, for the "once audio ads launch" view only. */
@@ -69,7 +68,6 @@ export const SPLITS = {
     referralL2: 0.05,
     referralL3: 0.02,
   },
-  plus: { artists: 0.6, supported: 0.15, played: 0.45, platform: 0.4 },
   audio: { artist: 0.6, platform: 0.4 },
 } as const;
 
@@ -82,7 +80,7 @@ export type CalculatorInputs = {
   playsPerListener: number;
   /** What the month's Community Share pot works out to per 1,000 counted plays, in $. */
   poolPer1000Plays: number;
-  /** Of your supporters, how many have Unis Plus (their 15% comes to you whatever they play). */
+  /** Of your supporters, how many have Unis Plus ($2.50 of each payment comes to you whatever they play). */
   plusSupporters: number;
   /** Unis Plus subscribers who play your songs. */
   plusListeners: number;
@@ -103,7 +101,7 @@ export type CalculatorMode = "at-launch" | "with-audio";
 export type StreamBreakdown = {
   /** Your 15% of your supporters' monthly Community Share slices. */
   supporters: number;
-  /** Unis Plus: 15% from supporters on Plus, plus your part of the 45% by plays. */
+  /** Unis Plus: $2.50 from each supporter on Plus, plus your part of the $1.00 by plays. */
   plus: number;
   /** What you keep from song sales. */
   sales: number;

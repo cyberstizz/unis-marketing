@@ -47,7 +47,7 @@ export function TheMath() {
 const CIRCLES = [
   { label: "100%", caption: "ownership", cx: 150, cy: 210, r: 104, color: "#163387" },
   { label: "90%", caption: "song sales", cx: 340, cy: 140, r: 88, color: "#2563eb" },
-  { label: "60%", caption: "Unis Plus", cx: 430, cy: 290, r: 66, color: "#3b82f6" },
+  { label: "50%", caption: "backers' Plus", cx: 430, cy: 290, r: 66, color: "#3b82f6" },
   { label: "60%", caption: "audio ads, soon", cx: 260, cy: 360, r: 60, color: "#6d28d9", dashed: true },
   { label: "15%", caption: "supporters", cx: 470, cy: 120, r: 38, color: "#8b5cf6" },
 ];
@@ -55,7 +55,7 @@ const CIRCLES = [
 function MathIllustration({ progress }: { progress: MotionValue<number> }) {
   return (
     <VisualPanel paper>
-      <svg viewBox="0 0 560 480" className="relative w-full h-full" role="img" aria-label="What artists keep: 100% ownership, 90% of song sales, 60% of Unis Plus (15% from the fans who back you plus 45% by plays), 60% of audio ads when they launch, and 15% of each supporter's monthly share.">
+      <svg viewBox="0 0 560 480" className="relative w-full h-full" role="img" aria-label="What artists keep: 100% ownership, 90% of song sales, half of the Unis Plus payment from every fan who backs you, plus a share by plays, 60% of audio ads when they launch, and 15% of each supporter's monthly share.">
         {CIRCLES.map((c, i) => (
           <Circle key={c.caption} c={c} progress={progress} index={i} />
         ))}
