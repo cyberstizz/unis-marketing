@@ -33,58 +33,37 @@ export default function GetHeardPage() {
         eyebrow="Point for point"
         headline={
           <>
-            Getting heard on Spotify
+            Getting heard on Unis,
             <br />
-            <span className="chrome-text">and on Unis.</span>
+            <span className="chrome-text">in plain terms.</span>
           </>
         }
         rows={[
           {
             point: "Boosting a song",
-            them: "Discovery Mode puts a song in personalized playlists, for a commission on those streams.",
             us: "Not for sale. Local songs come first for every artist.",
           },
           {
             point: "Ads inside the app",
-            them: "Marquee and Showcase, paid per campaign.",
             us: "None. No artist can buy a placement.",
           },
           {
             point: "Editors",
-            them: "Pitch one song per release, at least 7 days ahead. Nothing is guaranteed.",
             us: "No gatekeepers. Plays, likes and votes decide every award.",
           },
           {
             point: "Who you're up against",
-            them: "Everyone. Over 100,000 new songs are released every day.",
             us: "The artists in your neighborhood first, then up from there.",
           },
           {
             point: "What a win leaves behind",
-            them: "A playlist spot, until it rotates out.",
             us: "A permanent place on your profile and on your neighborhood's record.",
           },
           {
             point: "What it costs you",
-            them: "Free tools, paid tools, and a commission on Discovery Mode streams.",
             us: "Nothing. Joining is free and there's nothing to buy.",
           },
         ]}
-        footnote={
-          <>
-            Spotify details from artists.spotify.com (Campaign Kit, Discovery Mode, display campaigns, playlisting) and
-            Spotify&rsquo;s{" "}
-            <a
-              className="underline hover:text-white"
-              href="https://artists.spotify.com/blog/what-were-building-for-artists-in-2026"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              2026 artist update
-            </a>
-            , October 2026.
-          </>
-        }
       />
       <FaqList
         id="faq"

@@ -39,7 +39,7 @@ export function WhyTiersMatter() {
             <CheckBullet title="The local win is the story that sells." delay={100}>
               &ldquo;I was Artist of the Day in Harlem&rdquo; is a story
               bookers, press, and future fans can verify. &ldquo;I was one of
-              11 million artists on Spotify&rdquo; is not.
+              millions of artists on a global app&rdquo; is not.
             </CheckBullet>
             <CheckBullet title="Upward mobility, by design." delay={200}>
               Every vote, play and like in Uptown Harlem also counts in Harlem,
@@ -102,7 +102,7 @@ function ScenarioComparison() {
             }}
           >
             <div className="text-eyebrow uppercase text-text-muted font-semibold mb-2">
-              Spotify
+              A global streaming chart
             </div>
             <div className="font-display text-[clamp(22px,3vw,32px)] font-semibold text-white leading-tight tracking-[-0.02em] mb-1">
               #47,000

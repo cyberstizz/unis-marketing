@@ -33,3 +33,12 @@ export { UNIS_LINKS, UNIS_SOCIAL, helpLink } from "./links";
 
 // Search (marketing item 17)
 export { StructuredData } from "./components/StructuredData";
+
+// Dec 2026 redesign: the app's own look, real app screens, invite-code sheet,
+// launch countdown, cookie banner + Google tag (canvas "Unis marketing sites redesign")
+export { PhoneFrame, type AppScreen } from "./components/AppScreens";
+export { HeroPhones, ModuleRow, PhotoBand, FaqGrid, CONTAINER, type Photo, type QA } from "./components/LandingParts";
+export { CodeSheet, GET_CODE_HREF, HAVE_CODE_HREF, type Shop } from "./components/CodeSheet";
+export { LaunchPill, LaunchCountdown, BeforeLaunch, AfterLaunch } from "./components/LaunchCountdown";
+export { CookieBanner, COOKIE_SETTINGS_HREF } from "./components/CookieBanner";
+export { launchLabel, launchTime } from "./launch";

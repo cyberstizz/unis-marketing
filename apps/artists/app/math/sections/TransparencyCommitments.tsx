@@ -24,9 +24,8 @@ export function TransparencyCommitments() {
             <span className="chrome-text">When we'll publish it.</span>
           </h2>
           <p className="text-text-secondary text-body-lg">
-            Spotify publishes aggregate Loud &amp; Clear data once a year.
-            We're committing to quarterly, per-jurisdiction, broken out by
-            revenue source. Some commitments start with our first full quarter
+            Unis commits to publishing every quarter, per jurisdiction,
+            broken out by revenue source. Some commitments start with our first full quarter
             after launch. The rest start once there&rsquo;s enough listening for
             the numbers to mean something.
           </p>
@@ -56,8 +55,8 @@ export function TransparencyCommitments() {
           className="mt-12 text-center"
         >
           <p className="font-display font-semibold text-white tracking-[-0.03em] text-[clamp(22px,3vw,40px)] leading-[1.2] max-w-[26ch] mx-auto">
-            Spotify publishes once a year.{" "}
-            <span className="chrome-text">Unis commits to four.</span>
+            Four reports a year.{" "}
+            <span className="chrome-text">Every one public.</span>
           </p>
         </motion.div>
       </div>

@@ -100,7 +100,7 @@ const ITEMS: ShowcaseItem[] = [
       },
       {
         title: "Money in the same place",
-        text: "Sales, support, your monthly share and payouts in one dashboard. On Spotify, money arrives through your distributor.",
+        text: "Sales, support, your monthly share and payouts in one dashboard.",
       },
     ],
     cta: { label: "See how the money works", href: "/revenue" },
@@ -134,7 +134,7 @@ export function DashboardModules() {
         eyebrow: "Inside your dashboard",
         headline: (
           <>
-            Everything Spotify shows you.
+            Your numbers.
             <br />
             Plus the people.
           </>

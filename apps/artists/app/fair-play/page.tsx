@@ -6,7 +6,7 @@ import { FairPlayHero } from "./sections/FairPlayHero";
 import { FairPlayModules } from "./sections/FairPlayModules";
 
 /**
- * Fair play — the Unis answer to Spotify's "Building a trusted platform" page.
+ * Fair play — how Unis keeps one account to one person, rule by rule.
  */
 export const metadata: Metadata = {
   title: "Fair play — Unis for Artists",
@@ -30,47 +30,33 @@ export default function FairPlayPage() {
         eyebrow="Point for point"
         headline={
           <>
-            Trust on Spotify
+            Rule by rule,
             <br />
-            <span className="chrome-text">and on Unis.</span>
+            <span className="chrome-text">in the open.</span>
           </>
         }
         rows={[
           {
             point: "Music on your page you didn't upload",
-            them: "It happens. Profile Protection, to review releases that list you, is in limited beta.",
             us: "Can't happen. Your page only shows what your own account uploads.",
           },
           {
             point: "Fake listening",
-            them: "Artificial streams are filtered out after the fact.",
             us: "A play counts after 15 seconds, once per song every 30 minutes, and only from signed-in listeners.",
           },
           {
             point: "Who picks the winners",
-            them: "Charts and algorithms.",
             us: "Plays, likes and phone-verified votes: one vote per race per period.",
           },
           {
             point: "Small artists' earnings",
-            them: "Tracks under 1,000 streams a year earn no recording royalties.",
             us: "No minimum. A supporter's listening pays you from the first counted play.",
           },
           {
             point: "Reporting a problem",
-            them: "Separate routes for infringement, playlists and profile mix-ups.",
             us: "One report page, plus a DMCA notice-and-takedown process for copyright.",
           },
         ]}
-        footnote={
-          <>
-            Spotify details from{" "}
-            <a className="underline hover:text-white" href="https://artists.spotify.com/trusted-platform" target="_blank" rel="noopener noreferrer">
-              artists.spotify.com/trusted-platform
-            </a>
-            , October 2026.
-          </>
-        }
       />
       <FaqList
         id="faq"

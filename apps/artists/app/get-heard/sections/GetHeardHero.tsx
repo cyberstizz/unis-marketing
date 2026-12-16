@@ -16,7 +16,7 @@ export function GetHeardHero() {
           without paying for it.
         </span>,
       ]}
-      body="On Spotify, reach is something you pitch for or pay for. On Unis nobody can buy a spot: your neighbors' plays, likes and votes decide who rises."
+      body="On Unis nobody can buy a spot: your neighbors' plays, likes and votes decide who rises."
       actions={
         <>
           <Button as="a" href={UNIS_LINKS.signup} variant="primary" size="lg">

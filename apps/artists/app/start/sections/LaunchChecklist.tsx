@@ -37,7 +37,7 @@ export function LaunchChecklist() {
             <span className="chrome-text">the day Harlem opens.</span>
           </h2>
           <p className="text-text-secondary text-body-lg mt-6 max-w-[46ch]">
-            Spotify gets artists ready for Wrapped every year. This is the Unis version, for the neighborhood&rsquo;s first race.
+            Everything to have ready for the neighborhood&rsquo;s first race.
           </p>
           <div className="mt-9">
             <Button as="a" href={UNIS_LINKS.signup} variant="primary" size="lg">

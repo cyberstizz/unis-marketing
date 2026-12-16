@@ -30,66 +30,41 @@ export default function DashboardPage() {
         eyebrow="Point for point"
         headline={
           <>
-            Spotify Analytics
+            The Unis dashboard,
             <br />
-            <span className="chrome-text">and the Unis dashboard.</span>
+            <span className="chrome-text">in plain terms.</span>
           </>
         }
         rows={[
           {
             point: "Who your fans are",
-            them: "Anonymous groups: super, moderate and light listeners, and more.",
             us: "Every supporter by name, your top supporter and your newest ones.",
           },
           {
             point: "Talking to fans",
-            them: "No way to message your listeners from your dashboard.",
             us: "One message to all your supporters. Replies come back to you alone.",
           },
           {
             point: "Where fans are",
-            them: "Top cities and countries.",
             us: "Plays, listeners, likes, followers and supporters by neighborhood.",
           },
           {
             point: "Who's listening",
-            them: "Age and gender.",
             us: "Age and gender filters on every step from first play to supporter.",
           },
           {
             point: "Each song",
-            them: "Streams, saves and playlist adds.",
             us: "Its own fan funnel, plus copies sold and what you kept.",
           },
           {
             point: "Your money",
-            them: "Not in the dashboard. Royalties arrive through your distributor.",
             us: "Sales, support, your monthly share and payouts on the same screen.",
           },
           {
             point: "Where you stand",
-            them: "City and country charts, if you're big enough to make them.",
             us: "Your live rank in every place you belong, and your trophy case.",
           },
         ]}
-        footnote={
-          <>
-            Spotify details from{" "}
-            <a className="underline hover:text-white" href="https://artists.spotify.com/analytics" target="_blank" rel="noopener noreferrer">
-              artists.spotify.com/analytics
-            </a>{" "}
-            and its{" "}
-            <a
-              className="underline hover:text-white"
-              href="https://artists.spotify.com/blog/super-listeners-your-guide-for-developing-fans-who-go-deeper"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              super listeners guide
-            </a>
-            , October 2026.
-          </>
-        }
       />
       <FaqList
         id="faq"

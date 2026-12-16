@@ -1,7 +1,8 @@
-/* The Fontshare fonts (Clash Display, Satoshi) load from a <link> in
-   app/layout.tsx, so the browser finds them with the page instead of only
-   after downloading this stylesheet. */
+/* Inter and Instrument Serif load from a <link> in app/layout.tsx, so the
+   browser finds them with the page instead of only after downloading this
+   stylesheet. app-look.css carries the app's own look (Dec 2026). */
 @import "@unis/ui/styles/tokens.css";
+@import "@unis/ui/styles/app-look.css";
 
 @tailwind base;
 @tailwind components;

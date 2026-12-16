@@ -25,33 +25,8 @@ export const SOURCES = [
   },
   {
     n: 5,
-    title: "Spotify drops all paid downloads (January 2013)",
-    publisher: "Hypebot",
-    url: "https://www.hypebot.com/spotify-drops-all-paid-downloads/",
-  },
-  {
-    n: 6,
     title: "What are Bandcamp's fees?",
     publisher: "Bandcamp Help Center",
     url: "https://get.bandcamp.help/hc/en-us/articles/23020665520663-What-are-Bandcamp-s-fees",
-  },
-  {
-    n: 7,
-    title: "How to shuffle songs? (February 2014)",
-    publisher: "Spotify Engineering",
-    url: "https://engineering.atspotify.com/2014/02/how-to-shuffle-songs",
-  },
-  { n: 8, title: "Shuffle play", publisher: "Spotify Support", url: "https://support.spotify.com/ie/article/shuffle-play" },
-  {
-    n: 9,
-    title: "Spotify Discovery Mode explained",
-    publisher: "Playlist Supply",
-    url: "https://playlistsupply.com/blog/spotify-discovery-mode-explained/",
-  },
-  {
-    n: 10,
-    title: "Letter to Spotify CEO Daniel Ek on Discovery Mode (June 2, 2021)",
-    publisher: "House Judiciary Committee",
-    url: "https://judiciaryforms.house.gov/uploadedfiles/hjc_letter_to_daniel_ek.pdf",
   },
 ] as const;

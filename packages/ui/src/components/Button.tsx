@@ -25,12 +25,13 @@ type Props = ButtonProps | AnchorProps;
 const base =
   "inline-flex items-center justify-center gap-2 font-display font-semibold tracking-tight " +
   "transition-all duration-200 ease-out-quart will-change-transform " +
-  "focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-electric focus-visible:ring-offset-2 focus-visible:ring-offset-bg-deep " +
+  "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--unis-tint)] focus-visible:ring-offset-2 focus-visible:ring-offset-bg-deep " +
   "disabled:opacity-50 disabled:cursor-not-allowed";
 
 const variants: Record<Variant, string> = {
+  /** The app's primary button: theme color, ring, white text (dark on yellow). */
   primary:
-    "bg-brand-electric text-white hover:bg-brand-electric-hover active:scale-[0.98] shadow-[0_0_0_1px_rgba(37,99,235,0.5),0_8px_32px_-8px_rgba(37,99,235,0.6)]",
+    "bg-[var(--unis-primary)] text-[var(--unis-on-primary)] border border-[var(--unis-ring)] hover:brightness-[1.15] active:scale-[0.98]",
   secondary:
     "bg-transparent text-white border border-white/20 hover:border-white/60 hover:bg-white/5",
   ghost: "bg-transparent text-text-secondary hover:text-white",

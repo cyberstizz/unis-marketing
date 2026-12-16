@@ -4,9 +4,10 @@
 
 :root {
   /* ── Color ── */
-  --bg-deep: #0a0e1a;
-  --bg-surface: #111828;
-  --bg-elevated: #1a2338;
+  /* Ground, surfaces and inks follow the app (Dec 2026, unis-design-tokens.scss). */
+  --bg-deep: #07090f;
+  --bg-surface: #111624;
+  --bg-elevated: #181e2d;
 
   --brand-navy: #163387;
   --brand-electric: #2563eb;
@@ -17,19 +18,19 @@
   --accent-violet-deep: #6d28d9;
   --accent-amber: #f59e0b;
 
-  --text-primary: #ffffff;
-  --text-secondary: #d1d5db;
-  --text-muted: #9ca3af;
-  --text-subtle: #6b7280;
+  --text-primary: #f3f5fa;
+  --text-secondary: #c9d0de;
+  --text-muted: #a3abbd;
+  --text-subtle: #8b93a6;
 
-  --divider: #1f2937;
-  --divider-soft: #374151;
+  --divider: #1b2130;
+  --divider-soft: #262d3d;
 
   /* Same colors as RGB channels, so Tailwind opacity modifiers work
    * (bg-bg-deep/80, border-brand-electric/50 …). Keep in step with the hexes. */
-  --bg-deep-rgb: 10 14 26;
-  --bg-surface-rgb: 17 24 40;
-  --bg-elevated-rgb: 26 35 56;
+  --bg-deep-rgb: 7 9 15;
+  --bg-surface-rgb: 17 22 36;
+  --bg-elevated-rgb: 24 30 45;
   --brand-navy-rgb: 22 51 135;
   --brand-electric-rgb: 37 99 235;
   --brand-electric-hover-rgb: 59 130 246;
@@ -37,12 +38,12 @@
   --accent-violet-rgb: 139 92 246;
   --accent-violet-deep-rgb: 109 40 217;
   --accent-amber-rgb: 245 158 11;
-  --text-primary-rgb: 255 255 255;
-  --text-secondary-rgb: 209 213 219;
-  --text-muted-rgb: 156 163 175;
-  --text-subtle-rgb: 107 114 128;
-  --divider-rgb: 31 41 55;
-  --divider-soft-rgb: 55 65 81;
+  --text-primary-rgb: 243 245 250;
+  --text-secondary-rgb: 201 208 222;
+  --text-muted-rgb: 163 171 189;
+  --text-subtle-rgb: 139 147 166;
+  --divider-rgb: 27 33 48;
+  --divider-soft-rgb: 38 45 61;
 
   /* Chrome gradient — the UNIS wordmark effect. Reuse anywhere a surface
    * should feel metallic/premium. */
@@ -71,8 +72,9 @@
   --panel-border: rgba(37, 99, 235, 0.22);
 
   /* ── Type ── */
-  --font-display: "Clash Display", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  /* Inter, as in the app (Dec 2026). Instrument Serif: --font-serif in app-look.css. */
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
 
   /* ── Motion ── */
   --ease-out-quart: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -104,7 +106,6 @@ body {
   color: var(--text-primary);
   margin: 0;
   min-height: 100vh;
-  font-feature-settings: "ss01", "cv01";
   overflow-x: clip;
 }
 

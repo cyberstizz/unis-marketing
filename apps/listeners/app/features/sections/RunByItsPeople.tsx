@@ -1,5 +1,4 @@
 import { SectionEyebrow } from "@unis/ui";
-import { SourceMark } from "./FeatureSection";
 
 /**
  * The page's argument in one place: who holds each call on Unis. The same six
@@ -29,14 +28,8 @@ export function RunByItsPeople() {
           </h2>
           <div className="text-text-secondary text-[clamp(17px,1.4vw,20px)] leading-[1.6] mt-6 max-w-[52ch] space-y-4">
             <p>
-              On Spotify, artists can opt into Discovery Mode: they accept a lower royalty on the streams it brings,
-              widely reported at about 30%, and their songs are pushed harder in Radio and Autoplay.
-              <SourceMark n={9} /> In 2021 the House Judiciary Committee wrote to Spotify&rsquo;s CEO about it.
-              <SourceMark n={10} />
-            </p>
-            <p>
-              Unis has no version of that. Every call that decides who gets heard sits with the people who listen and
-              the artists who make the music.
+              On Unis, nobody can pay or trade royalties to be pushed harder. Every call that decides who gets heard
+              sits with the people who listen and the artists who make the music.
             </p>
           </div>
         </div>

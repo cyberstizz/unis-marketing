@@ -4,7 +4,7 @@ import { helpLink, VisualPanel } from "@unis/ui";
 import clsx from "clsx";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { FeatureSection, SourceMark } from "./FeatureSection";
+import { FeatureSection } from "./FeatureSection";
 
 /**
  * True shuffle. The demo runs the same Fisher–Yates shuffle as the app's
@@ -56,17 +56,7 @@ export function TrueShuffle() {
         ))}
       </ol>
 
-      <div className="mt-10 grid gap-6 sm:grid-cols-2">
-        <div>
-          <p className="font-display font-semibold text-text-secondary text-[17px]">On Spotify</p>
-          <p className="text-text-muted text-[15px] leading-[1.6] mt-2">
-            Spotify used this exact method from its launch. In 2014 it switched to one that spaces out each
-            artist&rsquo;s songs, because pure random didn&rsquo;t feel random to people.
-            <SourceMark n={7} /> Its Smart Shuffle mixes in recommended songs, and for free listeners on mobile
-            it&rsquo;s always on.
-            <SourceMark n={8} />
-          </p>
-        </div>
+      <div className="mt-10 max-w-[56ch]">
         <div>
           <p className="font-display font-semibold text-white text-[17px]">On Unis</p>
           <p className="text-white text-[15px] leading-[1.6] mt-2">

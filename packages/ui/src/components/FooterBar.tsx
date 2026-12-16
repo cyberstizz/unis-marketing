@@ -7,6 +7,8 @@ type FooterGroup = { title: string; links: FooterLink[] };
 type FooterBarProps = {
   site: "artists" | "listeners";
   groups: FooterGroup[];
+  /** Adds "Cookie settings", which reopens the cookie banner (listener site). */
+  cookieSettings?: boolean;
 };
 
 const LEGAL: FooterLink[] = [
@@ -22,7 +24,7 @@ const LEGAL: FooterLink[] = [
  * row always points at the live pages on unismusic.com, which stay open
  * before launch.
  */
-export function FooterBar({ site, groups }: FooterBarProps) {
+export function FooterBar({ site, groups, cookieSettings = false }: FooterBarProps) {
   const year = new Date().getFullYear();
 
   return (
@@ -87,6 +89,11 @@ export function FooterBar({ site, groups }: FooterBarProps) {
                 {link.label}
               </a>
             ))}
+            {cookieSettings && (
+              <a href="#cookie-settings" className="hover:text-white transition-colors">
+                Cookie settings
+              </a>
+            )}
           </nav>
         </div>
       </div>

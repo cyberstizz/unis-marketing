@@ -44,51 +44,29 @@ export default function StartPage() {
         eyebrow="Point for point"
         headline={
           <>
-            Starting on Spotify
+            Starting on Unis,
             <br />
-            <span className="chrome-text">and on Unis.</span>
+            <span className="chrome-text">in plain terms.</span>
           </>
         }
         rows={[
           {
             point: "Getting your music up",
-            them: "Choose a distributor first. It charges a fee or a commission.",
             us: "Upload in the app. No distributor.",
           },
           {
             point: "Before release",
-            them: "Claim your profile and pitch at least 7 days ahead.",
             us: "Your page is live as soon as you finish.",
           },
           {
-            point: "Video",
-            them: "Direct uploads are a beta with a waitlist.",
-            us: "Upload videos from your dashboard now.",
-          },
-          {
             point: "Getting paid",
-            them: "Through your label or distributor, on their schedule.",
             us: "Stripe pays your bank monthly, on the 1st.",
           },
           {
             point: "Cost",
-            them: "Free account; distributor fees on top.",
             us: "Free.",
           },
         ]}
-        footnote={
-          <>
-            Spotify details from{" "}
-            <a className="underline hover:text-white" href="https://artists.spotify.com/get-started" target="_blank" rel="noopener noreferrer">
-              artists.spotify.com/get-started
-            </a>{" "}
-            and{" "}
-            <a className="underline hover:text-white" href="https://artists.spotify.com/music-videos" target="_blank" rel="noopener noreferrer">
-              /music-videos
-            </a>
-            , October 2026.
-          </>
-        }
       />
       <FaqList
         id="faq"

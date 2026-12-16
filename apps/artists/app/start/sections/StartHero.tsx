@@ -16,7 +16,7 @@ export function StartHero() {
           No waiting.
         </span>,
       ]}
-      body="On Spotify, step one is choosing a distributor and paying for it. On Unis, step one is signing up, and your first song goes up in the same sitting."
+      body="On Unis, step one is signing up, and your first song goes up in the same sitting. No distributor, no fee."
       actions={
         <>
           <Button as="a" href={UNIS_LINKS.signup} variant="primary" size="lg">

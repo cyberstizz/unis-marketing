@@ -30,8 +30,7 @@ export function SellYourSong() {
       body={
         <>
           <p>
-            Spotify doesn&rsquo;t sell songs at all.
-            <SourceMark n={5} /> On Unis, an artist can sell any song straight to a fan, and the artist sets the
+            On Unis, an artist can sell any song straight to a fan, and the artist sets the
             price, from $0.94. That&rsquo;s 5&cent; under the iTunes Store&rsquo;s 99&cent; songs, so a song can
             always be cheapest here.
           </p>
@@ -48,18 +47,11 @@ export function SellYourSong() {
       </h3>
       <ul className="divide-y divide-divider border-y border-divider">
         <li className="py-4 grid gap-1 sm:grid-cols-[minmax(0,9rem)_minmax(0,1fr)] sm:gap-6">
-          <span className="font-display font-semibold text-text-secondary text-[17px]">Spotify</span>
-          <span className="text-text-muted text-[15px] leading-[1.6]">
-            No song sales. It stopped selling downloads in Europe in January 2013 and never sold them in the US.
-            <SourceMark n={5} />
-          </span>
-        </li>
-        <li className="py-4 grid gap-1 sm:grid-cols-[minmax(0,9rem)_minmax(0,1fr)] sm:gap-6">
           <span className="font-display font-semibold text-text-secondary text-[17px]">Bandcamp</span>
           <span className="text-text-muted text-[15px] leading-[1.6]">
             Keeps 15% of digital sales, or 10% once an artist passes $5,000 in sales, with payment fees of about 4 to
             6% on top.
-            <SourceMark n={6} />
+            <SourceMark n={5} />
           </span>
         </li>
         <li className="py-4 grid gap-1 sm:grid-cols-[minmax(0,9rem)_minmax(0,1fr)] sm:gap-6">

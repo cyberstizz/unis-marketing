@@ -17,7 +17,7 @@ export function DashboardHero() {
           by name.
         </span>,
       ]}
-      body="Spotify shows you segments. Unis shows you people: who supports you, where they listen, and how to reach every one of them with one message."
+      body="Unis shows you people: who supports you, where they listen, and how to reach every one of them with one message."
       actions={
         <>
           <Button as="a" href={UNIS_LINKS.signup} variant="primary" size="lg">

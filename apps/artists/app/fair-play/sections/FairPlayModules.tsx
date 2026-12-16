@@ -21,7 +21,7 @@ const ITEMS: ShowcaseItem[] = [
         under your name.
       </>
     ),
-    body: "Spotify takes music from many distributors, so releases sometimes land on the wrong artist's page, and it now offers a review tool, still in limited beta, to catch them. On Unis, songs reach your page from your own account. There is no outside pipeline to slip through.",
+    body: "On Unis, songs reach your page only from your own account. There is no outside pipeline for someone else's release to slip through, so nothing lands on your page that you didn't put there.",
     checklist: [
       { title: "Only your uploads", text: "Songs and videos on your page come from your account." },
       {
@@ -103,7 +103,7 @@ const ITEMS: ShowcaseItem[] = [
         The first play counts.
       </>
     ),
-    body: "On Spotify, a track needs 1,000 streams in a year before it earns recording royalties, and the money from smaller tracks goes to bigger ones. On Unis, a supporter's listening pays you from the first counted play.",
+    body: "No song has to reach a threshold before it earns. A supporter's listening pays you from the first counted play, whether your song has ten plays or ten thousand.",
     checklist: [
       {
         title: "Verified accounts only",
@@ -315,24 +315,7 @@ function MoneyVisual() {
       <div ref={ref} className="h-full flex flex-col justify-center gap-6 p-6 sm:p-8">
         <div>
           <div className="flex items-center justify-between text-[13px] mb-2">
-            <span className="text-text-secondary">Spotify: recording royalties start at</span>
-            <span className="text-white font-semibold tabular-nums">1,000 streams a year</span>
-          </div>
-          <span className="relative block h-10 rounded-xl bg-white/[0.05] border border-white/10 overflow-hidden">
-            <motion.span
-              className="absolute inset-y-0 left-0 bg-white/[0.12]"
-              initial={reduce ? false : { width: "0%" }}
-              animate={{ width: show ? "100%" : "0%" }}
-              transition={{ duration: 1.2, ease: EASE }}
-            />
-            <span className="absolute inset-0 flex items-center px-4 text-[13px] text-text-secondary">
-              Streams 1 to 999 earn no recording royalties
-            </span>
-          </span>
-        </div>
-        <div>
-          <div className="flex items-center justify-between text-[13px] mb-2">
-            <span className="text-text-secondary">Unis: a supporter&rsquo;s listening pays from</span>
+            <span className="text-text-secondary">A supporter&rsquo;s listening pays from</span>
             <span className="text-white font-semibold tabular-nums">the first counted play</span>
           </div>
           <span className="relative block h-10 rounded-xl border border-white/10 overflow-hidden" style={{ background: "rgba(37,99,235,0.12)" }}>
@@ -345,13 +328,6 @@ function MoneyVisual() {
             <span className="absolute inset-0 flex items-center px-4 text-[13px] text-white">Every counted play adds to the share</span>
           </span>
         </div>
-        <p className="text-text-muted text-[12px]">
-          Spotify&rsquo;s rule, from{" "}
-          <a className="underline hover:text-white" href="https://artists.spotify.com/trusted-platform" target="_blank" rel="noopener noreferrer">
-            artists.spotify.com/trusted-platform
-          </a>
-          , October 2026.
-        </p>
       </div>
     </VisualPanel>
   );

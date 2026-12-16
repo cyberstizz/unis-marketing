@@ -1,4 +1,6 @@
 import { ReactNode } from "react";
+import { CodeSheet, type Shop } from "./CodeSheet";
+import { CookieBanner } from "./CookieBanner";
 import { FooterBar } from "./FooterBar";
 import { NavBar } from "./NavBar";
 import { PowerToThePeople } from "./PowerToThePeople";
@@ -26,6 +28,13 @@ type SubPageShellProps = {
    * section clears the fixed nav.
    */
   flushTop?: boolean;
+  /**
+   * Mounts the invite-code sheet, so any link to #get-code or #have-code on
+   * this page opens it (Dec 2026). pageCode is the site's own code.
+   */
+  codeSheet?: { pageCode?: string; shops?: Shop[] };
+  /** Cookie banner + consent-gated Google Ads tag (listener site, Dec 2026). */
+  cookieBanner?: boolean;
 };
 
 /**
@@ -43,6 +52,8 @@ export function SubPageShell({
   children,
   hidePowerBand = false,
   flushTop = false,
+  codeSheet,
+  cookieBanner = false,
 }: SubPageShellProps) {
   return (
     <SmoothScroll>
@@ -58,7 +69,9 @@ export function SubPageShell({
         {flushTop ? children : <div style={{ paddingTop: "var(--nav-h)" }}>{children}</div>}
         {!hidePowerBand && <PowerToThePeople />}
       </main>
-      <FooterBar site={site} groups={footerGroups} />
+      <FooterBar site={site} groups={footerGroups} cookieSettings={cookieBanner} />
+      {codeSheet && <CodeSheet pageCode={codeSheet.pageCode} shops={codeSheet.shops} />}
+      {cookieBanner && <CookieBanner />}
     </SmoothScroll>
   );
 }
