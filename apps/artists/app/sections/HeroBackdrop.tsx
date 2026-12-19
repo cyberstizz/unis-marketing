@@ -2,31 +2,39 @@
 
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import type { HeroMedia } from "../site-config";
 
 /**
- * Full-bleed background for the artist home hero (Dec 2026): a real Harlem
- * performance clip, silent and looping, behind the headline.
+ * Full-bleed video loop behind the artist home headline (Dec 18 2026).
  *
- * The still (poster) shows first, on phones, and for anyone who asks for
- * reduced motion. The clip only loads on screens 768px and wider. A pause
- * button lets anyone stop it (moving content that plays on its own for more
- * than five seconds needs one). Dark gradients keep the headline readable.
+ * Phones get their own upright cut, wider screens the wide one; only the one
+ * that fits is downloaded. The still shows first, and stays for anyone who asks
+ * for reduced motion or has data saver on. A pause button lets anyone stop it
+ * (moving content that plays on its own for more than five seconds needs one).
+ * The shade sits under the words only: from the left on wide screens, from the
+ * bottom on phones, so the people stay bright.
  */
-export function HeroBackdrop({ video, poster }: { video?: string; poster?: string }) {
+export function HeroBackdrop({ video, poster, phoneVideo, phonePoster }: HeroMedia) {
   const reduce = useReducedMotion();
-  const [wide, setWide] = useState(false);
+  const [src, setSrc] = useState<string | undefined>(undefined);
   const [paused, setPaused] = useState(false);
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
+    const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (reduce || saver) {
+      setSrc(undefined);
+      return undefined;
+    }
     const mq = window.matchMedia("(min-width: 768px)");
-    const sync = () => setWide(mq.matches);
+    const sync = () => {
+      setSrc(mq.matches ? video : phoneVideo ?? video);
+      setPaused(false);
+    };
     sync();
     mq.addEventListener("change", sync);
     return () => mq.removeEventListener("change", sync);
-  }, []);
-
-  const showVideo = Boolean(video) && wide && !reduce;
+  }, [reduce, video, phoneVideo]);
 
   const toggle = () => {
     const v = ref.current;
@@ -42,35 +50,47 @@ export function HeroBackdrop({ video, poster }: { video?: string; poster?: strin
 
   return (
     <>
-      <div className="absolute inset-0 overflow-hidden" aria-hidden>
-        {poster && <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover" />}
-        {showVideo && (
+      <div className="absolute inset-x-0 top-0 h-[62svh] overflow-hidden md:h-full" aria-hidden>
+        {poster && (
+          <picture>
+            {phonePoster && <source media="(max-width: 767px)" srcSet={phonePoster} />}
+            <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          </picture>
+        )}
+        {src && (
           <video
+            key={src}
             ref={ref}
             className="absolute inset-0 h-full w-full object-cover"
-            src={video}
-            poster={poster}
+            src={src}
             autoPlay
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="auto"
           />
         )}
         <div
-          className="absolute inset-0"
+          className="absolute inset-0 hidden md:block"
           style={{
             background:
-              "linear-gradient(90deg, rgba(7,9,15,0.9) 0%, rgba(7,9,15,0.6) 45%, rgba(7,9,15,0.15) 100%), linear-gradient(0deg, #07090f 0%, rgba(7,9,15,0) 40%)",
+              "linear-gradient(90deg, rgba(7,9,15,0.86) 0%, rgba(7,9,15,0.5) 42%, rgba(7,9,15,0) 72%), linear-gradient(0deg, #07090f 0%, rgba(7,9,15,0) 30%)",
+          }}
+        />
+        <div
+          className="absolute inset-0 md:hidden"
+          style={{
+            background:
+              "linear-gradient(0deg, #07090f 0%, rgba(7,9,15,0.75) 16%, rgba(7,9,15,0) 42%), linear-gradient(180deg, rgba(7,9,15,0.6) 0%, rgba(7,9,15,0) 22%)",
           }}
         />
       </div>
-      {showVideo && (
+      {src && (
         <button
           type="button"
           onClick={toggle}
           aria-label={paused ? "Play background video" : "Pause background video"}
-          className="absolute bottom-6 right-6 z-[2] flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white backdrop-blur"
+          className="absolute right-4 top-[calc(var(--nav-h)+12px)] z-[2] md:bottom-6 md:right-6 md:top-auto flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white backdrop-blur"
         >
           {paused ? (
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden>

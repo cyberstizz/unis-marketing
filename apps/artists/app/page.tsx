@@ -13,10 +13,8 @@ import { ARTIST_SHELL, HERO_MEDIA } from "./site-config";
 import { HeroBackdrop } from "./sections/HeroBackdrop";
 
 /**
- * Artists home (Dec 2026, canvas "Unis marketing sites redesign"). Real app
- * screens instead of illustrations, no AI people, no Spotify. The hero takes
- * a real Harlem performance clip when HERO_MEDIA is set in site-config; until
- * then it shows the app screens beside the headline.
+ * Artists home (Dec 2026, canvas "Unis marketing sites redesign"). The hero is
+ * a full-screen video loop behind the headline (HERO_MEDIA in site-config).
  */
 
 const FACTS = [
@@ -35,7 +33,7 @@ function HeroCopy() {
         <AfterLaunch>Open now in Harlem</AfterLaunch>
       </p>
       <h1 className="u-h1 mt-5">
-        Get heard <span className="u-serif">on your block.</span>
+        Get heard <span className="u-serif block">on your block.</span>
       </h1>
       <p className="u-lede mt-5 max-w-[540px]">
         Put your music in front of the people who live around you. They vote, every day, on who&rsquo;s best. Win
@@ -59,9 +57,9 @@ export default function ArtistsHome() {
     <SubPageShell {...ARTIST_SHELL} hidePowerBand flushTop={hasMedia}>
       {hasMedia ? (
         <>
-          <section className="relative flex min-h-[88vh] items-end overflow-hidden">
-            <HeroBackdrop video={HERO_MEDIA.video} poster={HERO_MEDIA.poster} />
-            <div className={`${CONTAINER} relative z-[1] pb-16 pt-[calc(var(--nav-h)+56px)] sm:pb-24`}>
+          <section className="relative flex items-end overflow-hidden md:min-h-[min(100svh,960px)] md:items-center">
+            <HeroBackdrop {...HERO_MEDIA} />
+            <div className={`${CONTAINER} relative z-[1] pb-12 pt-[53svh] md:pb-16 md:pt-[calc(var(--nav-h)+40px)]`}>
               <HeroCopy />
             </div>
           </section>

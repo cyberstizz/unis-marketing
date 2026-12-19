@@ -20,17 +20,24 @@ const PAGE_CODE_RAW = String(process.env.NEXT_PUBLIC_PAGE_CODE ?? "HARLEM").trim
 export const PAGE_CODE = PAGE_CODE_RAW.toLowerCase() === "none" ? "" : PAGE_CODE_RAW.toUpperCase();
 
 /**
- * The home hero's background (Dec 2026). Both empty: the hero shows the real
- * app screens beside the headline. Set either and the hero fills the top of the
- * page behind the headline, the screens move to the next section:
- *   video   a short, silent, looping clip of a real Harlem performance, e.g.
- *           "/videos/harlem-live.mp4" (apps/artists/public/videos/). Plays on
- *           screens 768px and wider, never on phones or with reduced motion.
- *   poster  a still from the clip or one of your own Harlem photos, e.g.
- *           "/photos/harlem-live.jpg". Shown on phones and while the video loads.
- * Only real footage of people who signed a release. Never AI-made people.
+ * The home hero's background (Dec 18 2026): a silent 14-second loop of four
+ * studio and stage shots, behind the headline. Each size has its own cut and a
+ * still that shows while it loads (and for anyone who asks for reduced motion).
+ * The files live in apps/artists/public/videos/.
+ *
+ * The people are AI-made mood footage. Never caption them as real Unis artists
+ * or give them quotes.
+ *
+ * Empty ({}): the hero goes back to the app screens beside the headline.
  */
-export const HERO_MEDIA: { video?: string; poster?: string } = {};
+export type HeroMedia = { video?: string; poster?: string; phoneVideo?: string; phonePoster?: string };
+
+export const HERO_MEDIA: HeroMedia = {
+  video: "/videos/hero-artists.mp4",
+  poster: "/videos/hero-artists.jpg",
+  phoneVideo: "/videos/hero-artists-phone.mp4",
+  phonePoster: "/videos/hero-artists-phone.jpg",
+};
 
 export const ARTIST_NAV_LINKS = [
   { label: "Get heard", href: "/get-heard" },
