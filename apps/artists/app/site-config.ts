@@ -3,7 +3,7 @@
  * Imported by the home page and by every sub-page.
  */
 
-import { GET_CODE_HREF, UNIS_LINKS } from "@unis/ui";
+import { UNIS_LINKS } from "@unis/ui";
 
 /**
  * Login is hidden before launch (unismusic.com shows the Coming soon page),
@@ -12,12 +12,10 @@ import { GET_CODE_HREF, UNIS_LINKS } from "@unis/ui";
 const SHOW_LOGIN = false;
 
 /**
- * The invite code "Get my code" offers (Dec 2026). Same code as the listener
- * site unless NEXT_PUBLIC_PAGE_CODE says otherwise; "none" turns it off.
- * Create it first in the app: Admin → Codes.
+ * Sign up (Dec 20 2026): every sign-up link goes straight to unismusic.com.
+ * The invite-code popup (CodeSheet) and its built-in HARLEM code are no longer
+ * mounted on the artists site; anyone with a code enters it on sign-up there.
  */
-const PAGE_CODE_RAW = String(process.env.NEXT_PUBLIC_PAGE_CODE ?? "HARLEM").trim();
-export const PAGE_CODE = PAGE_CODE_RAW.toLowerCase() === "none" ? "" : PAGE_CODE_RAW.toUpperCase();
 
 /**
  * The home hero's background (Dec 18 2026): a silent 14-second loop of four
@@ -79,7 +77,7 @@ export const ARTIST_FOOTER_GROUPS = [
   {
     title: "Get in",
     links: [
-      { label: "Get my code", href: GET_CODE_HREF },
+      { label: "Sign up", href: UNIS_LINKS.signup },
       { label: "Join the waitlist", href: UNIS_LINKS.waitlist },
       { label: "Sponsor Harlem", href: UNIS_LINKS.sponsor },
       { label: "Help center", href: UNIS_LINKS.help },
@@ -88,7 +86,7 @@ export const ARTIST_FOOTER_GROUPS = [
 ];
 
 export const ARTIST_CTAS = {
-  primary: { label: "Sign up", href: GET_CODE_HREF },
+  primary: { label: "Sign up", href: UNIS_LINKS.signup },
   secondary: SHOW_LOGIN ? { label: "Log in", href: UNIS_LINKS.login } : undefined,
   crossLink: { label: "Unis for listeners", href: UNIS_LINKS.listeners },
 };
@@ -101,5 +99,4 @@ export const ARTIST_SHELL = {
   primaryCta: ARTIST_CTAS.primary,
   secondaryCta: ARTIST_CTAS.secondary,
   crossLink: ARTIST_CTAS.crossLink,
-  codeSheet: { pageCode: PAGE_CODE },
 };

@@ -1,4 +1,4 @@
-import { AfterLaunch, BeforeLaunch, CONTAINER, GET_CODE_HREF, LaunchCountdown, launchLabel } from "@unis/ui";
+import { AfterLaunch, BeforeLaunch, CONTAINER, LaunchCountdown, launchLabel, UNIS_LINKS } from "@unis/ui";
 
 /**
  * "Harlem votes for the first time" band under the jump bands (Dec 20 2026).
@@ -52,7 +52,7 @@ export function FirstRace() {
           </p>
           <LaunchCountdown className="mt-7" />
           <div className="mt-8">
-            <a className="u-btn" href={GET_CODE_HREF}>
+            <a className="u-btn" href={UNIS_LINKS.signup}>
               <BeforeLaunch>Get in the first race</BeforeLaunch>
               <AfterLaunch>Sign up as an artist</AfterLaunch>
             </a>

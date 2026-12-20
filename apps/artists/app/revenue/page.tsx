@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CONTAINER, GET_CODE_HREF, launchLabel, SubPageShell } from "@unis/ui";
+import { CONTAINER, launchLabel, SubPageShell, UNIS_LINKS } from "@unis/ui";
 import { ARTIST_SHELL } from "../site-config";
 import { EarningsCalculator } from "./EarningsCalculator";
 import { PaySources } from "./sections/PaySources";
@@ -40,7 +40,7 @@ export default function RevenuePage() {
       <div className={`${CONTAINER} pb-20 sm:pb-24`}>
         <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="m-0 text-[24px] font-extrabold">Your first payday starts {launchLabel()}.</p>
-          <a className="u-btn" href={GET_CODE_HREF}>Sign up as an artist</a>
+          <a className="u-btn" href={UNIS_LINKS.signup}>Sign up as an artist</a>
         </div>
       </div>
     </SubPageShell>

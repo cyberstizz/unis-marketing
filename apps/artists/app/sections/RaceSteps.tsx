@@ -1,6 +1,6 @@
 "use client";
 
-import { GET_CODE_HREF } from "@unis/ui";
+import { UNIS_LINKS } from "@unis/ui";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ReactNode, useEffect, useRef, useState } from "react";
 
@@ -121,7 +121,7 @@ function YourTurn() {
           Be in Harlem&rsquo;s <span className="u-serif block" style={{ color: "#fff" }}>first race.</span>
         </h3>
         <a
-          href={GET_CODE_HREF}
+          href={UNIS_LINKS.signup}
           className="mt-6 inline-flex h-12 items-center rounded-full bg-white px-6 text-[15px] font-bold text-bg-deep"
         >
           Sign up as an artist

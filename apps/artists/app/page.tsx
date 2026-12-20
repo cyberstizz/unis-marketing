@@ -3,18 +3,17 @@ import {
   BeforeLaunch,
   CONTAINER,
   FaqList,
-  GET_CODE_HREF,
   helpLink,
   HeroPhones,
   launchLabel,
   LaunchCountdown,
   PillarMarquee,
   SubPageShell,
+  UNIS_LINKS,
 } from "@unis/ui";
 import { ARTIST_SHELL, HERO_MEDIA } from "./site-config";
 import { HeroBackdrop } from "./sections/HeroBackdrop";
 import { FirstRace } from "./sections/FirstRace";
-import { PowerScene } from "./sections/PowerScene";
 import { FeatureRow } from "./sections/FeatureRow";
 import { RaceSteps } from "./sections/RaceSteps";
 import { TierLadder } from "./sections/TierLadder";
@@ -22,8 +21,7 @@ import "./sections/home.css";
 
 /**
  * Artists home (Dec 20 2026 rebuild). Running order follows artists.spotify.com:
- * full-screen video hero → jump bands → launch moment → statement → the real
- * app → feature modules → how it works → jurisdictions → ownership → FAQ →
+ * full-screen video hero → jump bands → launch moment → the real app → feature modules → how it works → jurisdictions → ownership → FAQ →
  * closing band.
  *
  * The hero (HeroBackdrop + HERO_MEDIA) is unchanged from Dec 18.
@@ -52,11 +50,11 @@ function HeroCopy() {
         your neighborhood, get paid four ways, and keep everything you own.
       </p>
       <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-        <a className="u-btn" href={GET_CODE_HREF}>Sign up as an artist</a>
+        <a className="u-btn" href={UNIS_LINKS.signup}>Sign up as an artist</a>
         <a className="u-ghost" href="/revenue">How you get paid</a>
       </div>
       <p className="mt-5 text-[15px]" style={{ color: "var(--unis-text-3)" }}>
-        Artists need an invite code too. <a className="u-link" href={GET_CODE_HREF}>Get one here.</a>
+        Have an invite code? You&rsquo;ll enter it when you sign up.
       </p>
     </div>
   );
@@ -98,9 +96,6 @@ export default function ArtistsHome() {
 
       {/* ───────── Launch moment ───────── */}
       <FirstRace />
-
-      {/* ───────── Power to the people (sticky scroll scene) ───────── */}
-      <PowerScene />
 
       {/* ───────── The real app ───────── */}
       <section className={`${CONTAINER} pb-6 pt-24 sm:pt-32`} aria-label="The real app">
@@ -223,10 +218,10 @@ export default function ArtistsHome() {
         headline="Questions, answered."
         items={[
           {
-            question: "Do I need an invite code?",
+            question: "Where do I enter an invite code?",
             answer: (
               <>
-                Yes. Artists need an invite code too. <a className="u-link" href={GET_CODE_HREF}>Get one here.</a>
+                If you have one, you enter it when you sign up on <a className="u-link" href={UNIS_LINKS.signup}>unismusic.com</a>.
               </>
             ),
           },
@@ -269,7 +264,7 @@ export default function ArtistsHome() {
             </p>
             <LaunchCountdown className="mb-7" />
             <a
-              href={GET_CODE_HREF}
+              href={UNIS_LINKS.signup}
               className="inline-flex h-[52px] items-center rounded-full bg-white px-7 text-[16px] font-bold text-bg-deep transition-transform hover:-translate-y-0.5"
             >
               Sign up as an artist
