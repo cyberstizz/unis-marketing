@@ -1,6 +1,6 @@
 "use client";
 
-import { CONTAINER } from "@unis/ui";
+import { CONTAINER, Reveal, RevealText } from "@unis/ui";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 
@@ -30,25 +30,20 @@ export function TierLadder() {
   return (
     <section id="jurisdictions" className={`${CONTAINER} py-20 sm:py-28`}>
       <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2 md:gap-20">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
-        >
-          <p className="u-eyebrow">Jurisdictions</p>
-          <h2 className="u-h2 mt-3">
+        <div>
+          <Reveal as="p" className="u-eyebrow" y={16}>Jurisdictions</Reveal>
+          <RevealText className="u-h2 mt-3" delay={0.1}>
             Eight shots, <span className="u-serif">not one.</span>
-          </h2>
-          <p className="u-lede mt-4 max-w-[480px]">
+          </RevealText>
+          <Reveal as="p" className="u-lede mt-4 max-w-[480px]" delay={0.3}>
             An Uptown Harlem artist competes in eight places at once, from Uptown Harlem itself up to all of Unis.
             Every vote, play and like on your block also counts in every place above it, so a local favorite climbs
             on its own.
-          </p>
-          <p className="mt-6 text-[15px]">
+          </Reveal>
+          <Reveal as="p" className="mt-6 text-[15px]" delay={0.4}>
             <a className="u-link" href="/jurisdictions">Explore every jurisdiction</a>
-          </p>
-        </motion.div>
+          </Reveal>
+        </div>
 
         <div ref={ref} className="relative pl-8">
           <div className="absolute bottom-3 left-[13px] top-3 w-[2px] rounded-full" style={{ background: "var(--unis-line-strong)" }} aria-hidden>

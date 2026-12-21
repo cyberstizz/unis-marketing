@@ -8,6 +8,8 @@ import {
   launchLabel,
   LaunchCountdown,
   PillarMarquee,
+  Reveal,
+  RevealText,
   SubPageShell,
   UNIS_LINKS,
 } from "@unis/ui";
@@ -20,7 +22,9 @@ import { TierLadder } from "./sections/TierLadder";
 import "./sections/home.css";
 
 /**
- * Artists home (Dec 20 2026 rebuild). Running order follows artists.spotify.com:
+ * Artists home (Dec 20 2026 rebuild). Headlines drop in word by word and
+ * the rest rises in as each section scrolls into view (Reveal, RevealText).
+ * Running order follows artists.spotify.com:
  * full-screen video hero → jump bands → launch moment → the real app → feature modules → how it works → jurisdictions → ownership → FAQ →
  * closing band.
  *
@@ -37,25 +41,25 @@ const FACTS = [
 function HeroCopy() {
   return (
     <div className="min-w-0 flex-1">
-      <p className="u-pill">
+      <Reveal as="p" className="u-pill" y={16}>
         <span className="u-dot" aria-hidden />
         <BeforeLaunch>Harlem&rsquo;s first race starts {launchLabel()}</BeforeLaunch>
         <AfterLaunch>Open now in Harlem</AfterLaunch>
-      </p>
-      <h1 className="u-h1 mt-5">
+      </Reveal>
+      <RevealText as="h1" className="u-h1 mt-5" delay={0.15} stagger={0.07}>
         Get heard <span className="u-serif block">on your block.</span>
-      </h1>
-      <p className="u-lede mt-5 max-w-[540px]">
+      </RevealText>
+      <Reveal as="p" className="u-lede mt-5 max-w-[540px]" delay={0.45}>
         Put your music in front of the people who live around you. They vote, every day, on who&rsquo;s best. Win
         your neighborhood, get paid four ways, and keep everything you own.
-      </p>
-      <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      </Reveal>
+      <Reveal className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap" delay={0.6}>
         <a className="u-btn" href={UNIS_LINKS.signup}>Sign up as an artist</a>
         <a className="u-ghost" href="/revenue">How you get paid</a>
-      </div>
-      <p className="mt-5 text-[15px]" style={{ color: "var(--unis-text-3)" }}>
+      </Reveal>
+      <Reveal as="p" className="mt-5 text-[15px]" style={{ color: "var(--unis-text-3)" }} delay={0.75}>
         Have an invite code? You&rsquo;ll enter it when you sign up.
-      </p>
+      </Reveal>
     </div>
   );
 }
@@ -101,16 +105,18 @@ export default function ArtistsHome() {
       <section className={`${CONTAINER} pb-6 pt-24 sm:pt-32`} aria-label="The real app">
         <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-[1fr_1.1fr]">
           <div>
-            <p className="u-eyebrow">The real app</p>
-            <h2 className="u-h2 mt-3">
+            <Reveal as="p" className="u-eyebrow" y={16}>The real app</Reveal>
+            <RevealText className="u-h2 mt-3" delay={0.1}>
               This is what <span className="u-serif">Harlem</span> will use.
-            </h2>
-            <p className="u-lede mt-4 max-w-[460px]">
+            </RevealText>
+            <Reveal as="p" className="u-lede mt-4 max-w-[460px]" delay={0.3}>
               Every screen on this page is the Unis app your neighbors will open: the vote, the charts, your page and
               your money.
-            </p>
+            </Reveal>
           </div>
-          <HeroPhones front="vote" back="earnings" />
+          <Reveal y={60} scale delay={0.15}>
+            <HeroPhones front="vote" back="earnings" />
+          </Reveal>
         </div>
       </section>
 
@@ -184,13 +190,13 @@ export default function ArtistsHome() {
 
       {/* ───────── Own it all ───────── */}
       <section id="own-it-all" className={`${CONTAINER} py-20 sm:py-28`}>
-        <p className="u-eyebrow">Own it all</p>
-        <h2 className="u-h2 mt-3">
+        <Reveal as="p" className="u-eyebrow" y={16}>Own it all</Reveal>
+        <RevealText className="u-h2 mt-3" delay={0.1}>
           Your music <span className="u-serif">stays yours.</span>
-        </h2>
+        </RevealText>
         <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
-          {FACTS.map((f) => (
-            <div key={f.t} className="u-card p-7 sm:p-9">
+          {FACTS.map((f, i) => (
+            <Reveal key={f.t} className="u-card p-7 sm:p-9" delay={(i % 2) * 0.12} y={40}>
               <span
                 className="mb-6 flex h-12 w-12 items-center justify-center rounded-[14px]"
                 style={{ background: "var(--unis-glow-soft)", color: "var(--unis-tint)" }}
@@ -202,7 +208,7 @@ export default function ArtistsHome() {
               </span>
               <p className="m-0 text-[clamp(22px,2.2vw,28px)] font-extrabold tracking-[-0.02em]">{f.t}</p>
               <p className="m-0 mt-2 text-[16px] leading-[1.55]" style={{ color: "var(--unis-text-2)" }}>{f.b}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
         <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
@@ -254,10 +260,10 @@ export default function ArtistsHome() {
       {/* ───────── Closing band ───────── */}
       <section className="relative overflow-hidden rounded-t-[clamp(28px,4vw,56px)] bg-brand-electric">
         <div className={`${CONTAINER} relative z-[1] grid grid-cols-1 items-end gap-10 py-24 sm:py-32 md:grid-cols-[1.4fr_1fr]`}>
-          <h2 className="m-0 text-[clamp(48px,7.6vw,112px)] font-black leading-[0.9] tracking-[-0.055em]">
+          <RevealText className="m-0 text-[clamp(48px,7.6vw,112px)] font-black leading-[0.9] tracking-[-0.055em]" stagger={0.08}>
             Be in Harlem&rsquo;s <span className="u-serif" style={{ color: "#fff" }}>first race.</span>
-          </h2>
-          <div>
+          </RevealText>
+          <Reveal delay={0.35}>
             <p className="m-0 mb-6 max-w-[40ch] text-[18px] text-white/90">
               <BeforeLaunch>Sign up today and attach your debut song. It goes live the morning of {launchLabel()}.</BeforeLaunch>
               <AfterLaunch>Sign up and attach your song. Today&rsquo;s race is already running.</AfterLaunch>
@@ -269,7 +275,7 @@ export default function ArtistsHome() {
             >
               Sign up as an artist
             </a>
-          </div>
+          </Reveal>
         </div>
         <p
           aria-hidden

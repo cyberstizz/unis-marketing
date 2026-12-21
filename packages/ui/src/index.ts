@@ -42,3 +42,6 @@ export { CodeSheet, GET_CODE_HREF, HAVE_CODE_HREF, type Shop } from "./component
 export { LaunchPill, LaunchCountdown, BeforeLaunch, AfterLaunch } from "./components/LaunchCountdown";
 export { CookieBanner, COOKIE_SETTINGS_HREF } from "./components/CookieBanner";
 export { launchLabel, launchTime } from "./launch";
+
+// Dec 20 2026: Spotify-style scroll reveals for the home pages
+export { Reveal, RevealText } from "./components/Reveal";

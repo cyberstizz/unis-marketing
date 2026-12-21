@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckBullet, CONTAINER, PhoneFrame, type AppScreen } from "@unis/ui";
+import { CheckBullet, CONTAINER, PhoneFrame, Reveal, RevealText, type AppScreen } from "@unis/ui";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { ReactNode, useRef } from "react";
 
@@ -8,7 +8,8 @@ import { ReactNode, useRef } from "react";
  * Spotify-style feature module for the listeners home (same as the artists site, Dec 20 2026): words and
  * a checklist on one side, a real app screen on the other, swapping sides
  * row by row. The phone drifts against the scroll, leans toward the mouse on
- * desktop, and has notification chips floating beside it.
+ * desktop, and has notification chips floating beside it. The headline drops
+ * in word by word and the rest rises in, one piece after another.
  */
 
 type Chip = { title: string; note: string; color: string; place: "tl" | "tr" | "bl" | "br" };
@@ -78,19 +79,13 @@ export function FeatureRow({
   return (
     <section id={id} className={`${CONTAINER} py-16 sm:py-24`}>
       <div className={`flex flex-col items-center gap-12 md:gap-16 ${reverse ? "md:flex-row-reverse" : "md:flex-row"}`}>
-        <motion.div
-          className="min-w-0 flex-1"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
-        >
-          <p className="m-0 mb-4 text-[13px] font-bold tracking-[0.14em]" style={{ color: "var(--unis-text-4)" }}>
+        <div className="min-w-0 flex-1">
+          <Reveal as="p" className="m-0 mb-4 text-[13px] font-bold tracking-[0.14em]" style={{ color: "var(--unis-text-4)" }} y={16}>
             {num}
-          </p>
-          <p className="u-eyebrow">{eyebrow}</p>
-          <h2 className="u-h2 mt-3">{title}</h2>
-          <p className="u-lede mt-4 max-w-[500px]">{body}</p>
+          </Reveal>
+          <Reveal as="p" className="u-eyebrow" y={16} delay={0.05}>{eyebrow}</Reveal>
+          <RevealText className="u-h2 mt-3" delay={0.12}>{title}</RevealText>
+          <Reveal as="p" className="u-lede mt-4 max-w-[500px]" delay={0.3}>{body}</Reveal>
           <ul className="mb-9 mt-7 space-y-5 p-0">
             {bullets.map((b, i) => (
               <CheckBullet key={b.title} title={b.title} delay={i * 100}>
@@ -98,13 +93,13 @@ export function FeatureRow({
               </CheckBullet>
             ))}
           </ul>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Reveal className="flex flex-wrap items-center gap-x-6 gap-y-3" delay={0.2}>
             <a className="u-btn" href={link.href}>{link.label}</a>
             {secondaryLink && (
               <a className="u-link text-[15px]" href={secondaryLink.href}>{secondaryLink.label}</a>
             )}
-          </div>
-        </motion.div>
+          </Reveal>
+        </div>
 
         <div
           ref={media}
@@ -126,9 +121,11 @@ export function FeatureRow({
           )}
 
           <div className={backScreen ? "relative z-[2] lg:-translate-x-[18%]" : "relative z-[2]"}>
-            <motion.div style={reduce ? undefined : { y, rotateX, rotateY }}>
-              <PhoneFrame screen={screen} width={270} glow />
-            </motion.div>
+            <Reveal y={80} scale delay={0.1}>
+              <motion.div style={reduce ? undefined : { y, rotateX, rotateY }}>
+                <PhoneFrame screen={screen} width={270} glow />
+              </motion.div>
+            </Reveal>
           </div>
 
           {chips.map((c, i) => (

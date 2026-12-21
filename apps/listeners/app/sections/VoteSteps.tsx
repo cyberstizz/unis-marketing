@@ -1,6 +1,6 @@
 "use client";
 
-import { UNIS_LINKS } from "@unis/ui";
+import { Reveal, RevealText, UNIS_LINKS } from "@unis/ui";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ReactNode, useEffect, useRef, useState } from "react";
 
@@ -144,10 +144,10 @@ function Head({ bar }: { bar?: ReactNode }) {
   return (
     <div className="mx-auto mb-10 flex w-full max-w-[1200px] items-end justify-between gap-8 px-5 sm:px-10">
       <div>
-        <p className="u-eyebrow">How a winner is picked</p>
-        <h2 className="u-h2 mt-3">
+        <Reveal as="p" className="u-eyebrow" y={16}>How a winner is picked</Reveal>
+        <RevealText className="u-h2 mt-3" delay={0.1}>
           Your block votes. <span className="u-serif">One artist wins.</span>
-        </h2>
+        </RevealText>
       </div>
       {bar}
     </div>

@@ -9,6 +9,8 @@ import {
   LaunchCountdown,
   PhotoBand,
   PillarMarquee,
+  Reveal,
+  RevealText,
   SubPageShell,
   UNIS_LINKS,
 } from "@unis/ui";
@@ -24,7 +26,8 @@ import "./sections/home.css";
  * where the Harlem YouTube ad lands. Same running order as artists.spotify.com:
  * full-screen video hero → jump bands → launch moment → the real app → feature
  * modules → how a winner is picked → more on Unis → getting in → FAQ →
- * closing band. Every Sign up goes straight to unismusic.com.
+ * closing band. Every Sign up goes straight to unismusic.com. Headlines drop
+ * in word by word and the rest rises in on scroll (Reveal, RevealText).
  */
 
 const MORE = [
@@ -61,27 +64,27 @@ const MORE = [
 function HeroCopy() {
   return (
     <div className="min-w-0 flex-1">
-      <p className="u-pill">
+      <Reveal as="p" className="u-pill" y={16}>
         <span className="u-dot" aria-hidden />
         <BeforeLaunch>Opening in Harlem on {launchLabel()}</BeforeLaunch>
         <AfterLaunch>Open now in Harlem</AfterLaunch>
-      </p>
-      <h1 className="u-h1 mt-5">
+      </Reveal>
+      <RevealText as="h1" className="u-h1 mt-5" delay={0.15} stagger={0.07}>
         Who&rsquo;s the best <span className="u-serif block">in Harlem?</span>
-      </h1>
-      <p className="u-lede mt-5 max-w-[520px]">
+      </RevealText>
+      <Reveal as="p" className="u-lede mt-5 max-w-[520px]" delay={0.45}>
         On Unis, the people who live here decide. Local artists, voted on by their neighbors, every single day.
-      </p>
-      <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      </Reveal>
+      <Reveal className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap" delay={0.6}>
         <a className="u-btn" href={UNIS_LINKS.signup}>
           <BeforeLaunch>Sign up</BeforeLaunch>
           <AfterLaunch>Open Unis</AfterLaunch>
         </a>
         <a className="u-ghost" href="#how-it-works">How it works</a>
-      </div>
-      <p className="mt-5 text-[15px]" style={{ color: "var(--unis-text-3)" }}>
+      </Reveal>
+      <Reveal as="p" className="mt-5 text-[15px]" style={{ color: "var(--unis-text-3)" }} delay={0.75}>
         Not in Harlem? <a className="u-link" href={UNIS_LINKS.waitlist}>Join the waitlist.</a>
-      </p>
+      </Reveal>
     </div>
   );
 }
@@ -135,16 +138,18 @@ export default function ListenersHome() {
       <section className={`${CONTAINER} pb-6 pt-24 sm:pt-32`} aria-label="The real app">
         <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-[1fr_1.1fr]">
           <div>
-            <p className="u-eyebrow">The real app</p>
-            <h2 className="u-h2 mt-3">
+            <Reveal as="p" className="u-eyebrow" y={16}>The real app</Reveal>
+            <RevealText className="u-h2 mt-3" delay={0.1}>
               This is what <span className="u-serif">Harlem</span> will use.
-            </h2>
-            <p className="u-lede mt-4 max-w-[460px]">
+            </RevealText>
+            <Reveal as="p" className="u-lede mt-4 max-w-[460px]" delay={0.3}>
               Every screen on this page is the Unis app: the vote, the charts, the artists on your block and the code
               that brings your friends in.
-            </p>
+            </Reveal>
           </div>
-          <HeroPhones front="vote" back="charts" />
+          <Reveal y={60} scale delay={0.15}>
+            <HeroPhones front="vote" back="charts" />
+          </Reveal>
         </div>
       </section>
 
@@ -213,50 +218,53 @@ export default function ListenersHome() {
       <section className={`${CONTAINER} py-20 sm:py-28`} aria-label="More on Unis">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="u-eyebrow">More on Unis</p>
-            <h2 className="u-h2 mt-3">
+            <Reveal as="p" className="u-eyebrow" y={16}>More on Unis</Reveal>
+            <RevealText className="u-h2 mt-3" delay={0.1}>
               Built different, <span className="u-serif">on purpose.</span>
-            </h2>
+            </RevealText>
           </div>
-          <a className="u-link text-[15px]" href="/features">See every feature</a>
+          <Reveal y={16} delay={0.3}>
+            <a className="u-link text-[15px]" href="/features">See every feature</a>
+          </Reveal>
         </div>
         <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {MORE.map((m) => (
-            <a
-              key={m.title}
-              href={m.href}
-              className="u-card group flex flex-col justify-between gap-10 p-7 no-underline transition-transform duration-500 hover:-translate-y-1 sm:p-9"
-            >
-              <span
-                className="h-3 w-3 rounded-full"
-                style={{ background: m.color, boxShadow: `0 0 0 6px ${m.color}26` }}
-                aria-hidden
-              />
-              <span>
-                <span className="block text-[clamp(22px,2.2vw,28px)] font-extrabold leading-[1.1] tracking-[-0.02em]">
-                  {m.title}
+          {MORE.map((m, i) => (
+            <Reveal key={m.title} y={40} delay={(i % 2) * 0.12}>
+              <a
+                href={m.href}
+                className="u-card group flex h-full flex-col justify-between gap-10 p-7 no-underline transition-transform duration-500 hover:-translate-y-1 sm:p-9"
+              >
+                <span
+                  className="h-3 w-3 rounded-full"
+                  style={{ background: m.color, boxShadow: `0 0 0 6px ${m.color}26` }}
+                  aria-hidden
+                />
+                <span>
+                  <span className="block text-[clamp(22px,2.2vw,28px)] font-extrabold leading-[1.1] tracking-[-0.02em]">
+                    {m.title}
+                  </span>
+                  <span className="mt-3 block text-[16px] leading-[1.55]" style={{ color: "var(--unis-text-2)" }}>
+                    {m.body}
+                  </span>
+                  <span className="mt-5 inline-flex items-center gap-2 text-[15px] font-semibold" style={{ color: "var(--unis-tint)" }}>
+                    {m.link}
+                    <span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden>→</span>
+                  </span>
                 </span>
-                <span className="mt-3 block text-[16px] leading-[1.55]" style={{ color: "var(--unis-text-2)" }}>
-                  {m.body}
-                </span>
-                <span className="mt-5 inline-flex items-center gap-2 text-[15px] font-semibold" style={{ color: "var(--unis-tint)" }}>
-                  {m.link}
-                  <span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden>→</span>
-                </span>
-              </span>
-            </a>
+              </a>
+            </Reveal>
           ))}
         </div>
       </section>
 
       {/* ───────── Getting in ───────── */}
       <section id="getting-in" className={`${CONTAINER} pb-20 sm:pb-28`}>
-        <div className="u-card flex flex-col gap-10 p-7 sm:p-12 md:flex-row md:items-center">
+        <Reveal className="u-card flex flex-col gap-10 p-7 sm:p-12 md:flex-row md:items-center" y={40}>
           <div className="min-w-0 flex-1">
             <p className="u-eyebrow">Getting in</p>
-            <h2 className="u-h2 mt-3">
+            <RevealText className="u-h2 mt-3" delay={0.15}>
               Unis is invite-only. <span className="u-serif">Here&rsquo;s how in.</span>
-            </h2>
+            </RevealText>
             <p className="u-lede mt-4">Every account is a real neighbor. That&rsquo;s what makes a Harlem vote mean something.</p>
             <a className="u-btn mt-7" href={UNIS_LINKS.signup}>Sign up</a>
           </div>
@@ -265,7 +273,7 @@ export default function ListenersHome() {
             <Step n={2} title="Or find one in a Harlem shop." text={shopLine} />
             <Step n={3} title="Sign up on unismusic.com." text="Enter your code there and your account is ready." highlight />
           </ol>
-        </div>
+        </Reveal>
       </section>
 
       {/* ───────── FAQ ───────── */}
@@ -301,10 +309,10 @@ export default function ListenersHome() {
       {/* ───────── Closing band ───────── */}
       <section className="relative overflow-hidden rounded-t-[clamp(28px,4vw,56px)] bg-brand-electric">
         <div className={`${CONTAINER} relative z-[1] grid grid-cols-1 items-end gap-10 py-24 sm:py-32 md:grid-cols-[1.4fr_1fr]`}>
-          <h2 className="m-0 text-[clamp(48px,7.6vw,112px)] font-black leading-[0.9] tracking-[-0.055em]">
+          <RevealText className="m-0 text-[clamp(48px,7.6vw,112px)] font-black leading-[0.9] tracking-[-0.055em]" stagger={0.08}>
             Harlem decides. <span className="u-serif" style={{ color: "#fff" }}>Be one of them.</span>
-          </h2>
-          <div>
+          </RevealText>
+          <Reveal delay={0.35}>
             <p className="m-0 mb-6 max-w-[40ch] text-[18px] text-white/90">
               <BeforeLaunch>Sign up now and your account is ready the morning of {launchLabel()}.</BeforeLaunch>
               <AfterLaunch>Today&rsquo;s races are already running. Sign up and cast your first vote.</AfterLaunch>
@@ -321,7 +329,7 @@ export default function ListenersHome() {
                 Not in Harlem? Join the waitlist
               </a>
             </div>
-          </div>
+          </Reveal>
         </div>
         <p
           aria-hidden
