@@ -11,6 +11,7 @@ import {
   PillarMarquee,
   Reveal,
   RevealText,
+  ShotPhones,
   SubPageShell,
   UNIS_LINKS,
 } from "@unis/ui";
@@ -148,7 +149,7 @@ export default function ListenersHome() {
             </Reveal>
           </div>
           <Reveal y={60} scale delay={0.15}>
-            <HeroPhones front="vote" back="charts" />
+            <ShotPhones front="feed" back="vote" />
           </Reveal>
         </div>
       </section>
@@ -166,8 +167,8 @@ export default function ListenersHome() {
           { title: "Nobody can pay to rank or win.", body: "The only paid spots on Unis are labeled ad slots." },
         ]}
         link={{ label: "How voting works", href: helpLink("voting") }}
-        screen="charts"
-        backScreen="vote"
+        shot="voteTap"
+        backShot="charts"
         halo="#1d3aa8"
         chips={[{ title: "+1 vote", note: "Uptown Harlem · Song of the Day", color: "#59d38c", place: "bl" }]}
       />
@@ -186,10 +187,10 @@ export default function ListenersHome() {
         ]}
         link={{ label: "How supporting works", href: helpLink("supporter") }}
         secondaryLink={{ label: "Backing vs. a showcase", href: "/features#backing" }}
-        screen="artist"
+        shot="artist"
         halo="#5a1d8a"
         chips={[
-          { title: "You're a Day One", note: "shown on her page for good", color: "#f0cd5c", place: "tl" },
+          { title: "You're a Day One", note: "shown on their page for good", color: "#f0cd5c", place: "tl" },
           { title: "Message delivered", note: "straight to the artist's inbox", color: "#93abf2", place: "br" },
         ]}
         reverse

@@ -10,6 +10,7 @@ import {
   PillarMarquee,
   Reveal,
   RevealText,
+  ShotPhones,
   SubPageShell,
   UNIS_LINKS,
 } from "@unis/ui";
@@ -115,7 +116,7 @@ export default function ArtistsHome() {
             </Reveal>
           </div>
           <Reveal y={60} scale delay={0.15}>
-            <HeroPhones front="vote" back="earnings" />
+            <ShotPhones front="vote" back="feed" />
           </Reveal>
         </div>
       </section>
@@ -133,8 +134,8 @@ export default function ArtistsHome() {
           { title: "No playlist editors, no paid placement.", body: "The only way up is your neighbors saying so." },
         ]}
         link={{ label: "How awards work", href: helpLink("awards") }}
-        screen="vote"
-        backScreen="charts"
+        shot="voteTap"
+        backShot="charts"
         halo="#1d3aa8"
         chips={[
           { title: "+1 vote", note: "from Uptown Harlem", color: "#59d38c", place: "bl" },
@@ -178,10 +179,11 @@ export default function ArtistsHome() {
           { title: "Support and Follow", body: "right on your artist page." },
         ]}
         link={{ label: "What your dashboard shows", href: "/dashboard" }}
-        screen="artist"
+        shot="artist"
+        backShot="dashboard"
         halo="#5a1d8a"
         chips={[
-          { title: "You're a Day One", note: "shown on her page for good", color: "#f0cd5c", place: "bl" },
+          { title: "You're a Day One", note: "shown on their page for good", color: "#f0cd5c", place: "bl" },
           { title: "Top neighborhood", note: "Uptown Harlem", color: "#93abf2", place: "tr" },
         ]}
       />

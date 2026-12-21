@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckBullet, CONTAINER, PhoneFrame, Reveal, RevealText, type AppScreen } from "@unis/ui";
+import { CheckBullet, CONTAINER, PhoneFrame, Reveal, RevealText, ShotFrame, type AppScreen, type ShotName } from "@unis/ui";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { ReactNode, useRef } from "react";
 
@@ -10,6 +10,8 @@ import { ReactNode, useRef } from "react";
  * row by row. The phone drifts against the scroll, leans toward the mouse on
  * desktop, and has notification chips floating beside it. The headline drops
  * in word by word and the rest rises in, one piece after another.
+ * Phones show a real screenshot or recording (shot, backShot) where one
+ * exists, and the drawn screen (screen, backScreen) otherwise.
  */
 
 type Chip = { title: string; note: string; color: string; place: "tl" | "tr" | "bl" | "br" };
@@ -23,9 +25,13 @@ type FeatureRowProps = {
   bullets: { title: string; body: ReactNode }[];
   link: { label: string; href: string };
   secondaryLink?: { label: string; href: string };
-  screen: AppScreen;
+  /** Drawn screen, used when there's no real one (shot). */
+  screen?: AppScreen;
+  /** Real app screenshot or recording, from public/screens/ (wins over screen). */
+  shot?: ShotName;
   /** A second, smaller screen tucked behind (hidden on phones). */
   backScreen?: AppScreen;
+  backShot?: ShotName;
   chips?: Chip[];
   /** Colour of the glow behind the phone. */
   halo: string;
@@ -48,8 +54,10 @@ export function FeatureRow({
   bullets,
   link,
   secondaryLink,
-  screen,
+  screen = "vote",
+  shot,
   backScreen,
+  backShot,
   chips = [],
   halo,
   reverse = false,
@@ -111,19 +119,23 @@ export function FeatureRow({
           <div className="h-grid" aria-hidden />
           <div className="h-halo" aria-hidden style={{ background: `radial-gradient(70% 60% at 50% 45%, ${halo} 0%, transparent 70%)` }} />
 
-          {backScreen && (
+          {(backShot || backScreen) && (
             <motion.div
               className="absolute right-[2%] top-[8%] hidden lg:block"
               style={reduce ? undefined : { y: yBack, rotateX, rotateY }}
             >
-              <PhoneFrame screen={backScreen} width={220} className="opacity-90" />
+              {backShot ? (
+                <ShotFrame shot={backShot} width={220} className="opacity-90" />
+              ) : (
+                <PhoneFrame screen={backScreen!} width={220} className="opacity-90" />
+              )}
             </motion.div>
           )}
 
-          <div className={backScreen ? "relative z-[2] lg:-translate-x-[18%]" : "relative z-[2]"}>
+          <div className={backShot || backScreen ? "relative z-[2] lg:-translate-x-[18%]" : "relative z-[2]"}>
             <Reveal y={80} scale delay={0.1}>
               <motion.div style={reduce ? undefined : { y, rotateX, rotateY }}>
-                <PhoneFrame screen={screen} width={270} glow />
+                {shot ? <ShotFrame shot={shot} width={270} glow /> : <PhoneFrame screen={screen} width={270} glow />}
               </motion.div>
             </Reveal>
           </div>

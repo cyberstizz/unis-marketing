@@ -45,3 +45,6 @@ export { launchLabel, launchTime } from "./launch";
 
 // Dec 20 2026: Spotify-style scroll reveals for the home pages
 export { Reveal, RevealText } from "./components/Reveal";
+
+// Dec 21 2026: real app screenshots and recordings in a phone frame
+export { APP_SHOTS, ShotFrame, ShotPhones, type ShotName } from "./components/ShotFrame";
