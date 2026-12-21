@@ -2,7 +2,7 @@
  * Single source of truth for the Listeners site's nav, footer and calls to action.
  */
 
-import { GET_CODE_HREF, helpLink, UNIS_LINKS, type Photo, type Shop } from "@unis/ui";
+import { helpLink, UNIS_LINKS, type Photo, type Shop } from "@unis/ui";
 
 /**
  * Login is hidden before launch (unismusic.com shows the Coming soon page),
@@ -11,14 +11,27 @@ import { GET_CODE_HREF, helpLink, UNIS_LINKS, type Photo, type Shop } from "@uni
 const SHOW_LOGIN = false;
 
 /**
- * This site's own invite code (Dec 2026). The YouTube ad sends Harlem here,
- * and "Get my code" offers this code so a visitor can sign up on the spot.
- * Create it first in the app: Admin → Codes. Set NEXT_PUBLIC_PAGE_CODE in
- * Netlify to change it; set it to "none" to turn it off, and the sheet sends
- * people to a neighbor or a Harlem shop instead.
+ * Sign up (Dec 20 2026): every sign-up link goes straight to unismusic.com,
+ * same as the artists site. The invite-code popup (CodeSheet) and its built-in
+ * HARLEM code are no longer mounted here; anyone with a code enters it on
+ * sign-up there.
  */
-const PAGE_CODE_RAW = String(process.env.NEXT_PUBLIC_PAGE_CODE ?? "HARLEM").trim();
-export const PAGE_CODE = PAGE_CODE_RAW.toLowerCase() === "none" ? "" : PAGE_CODE_RAW.toUpperCase();
+
+/**
+ * Hero video (Dec 20 2026): the headphones clip from the first listener site,
+ * cropped to remove the corner watermark and played forward then back so the
+ * loop has no jump. Wide screens get a 16:9 cut, mirrored so she sits on the
+ * right at full height with open sky behind the headline; phones get the
+ * original square clip.
+ */
+export type HeroMedia = { video?: string; poster?: string; phoneVideo?: string; phonePoster?: string };
+
+export const HERO_MEDIA: HeroMedia = {
+  video: "/videos/hero-listeners.mp4",
+  poster: "/videos/hero-listeners.jpg",
+  phoneVideo: "/videos/hero-listeners-phone.mp4",
+  phonePoster: "/videos/hero-listeners-phone.jpg",
+};
 
 /**
  * Harlem shops with a Unis poster. Add each one as it goes up, e.g.
@@ -27,7 +40,7 @@ export const PAGE_CODE = PAGE_CODE_RAW.toLowerCase() === "none" ? "" : PAGE_CODE
 export const HARLEM_SHOPS: Shop[] = [];
 
 /**
- * Your own Harlem photos for the band under the hero. Put the files in
+ * Your own Harlem photos for a photo band. Put the files in
  * apps/listeners/public/photos/ and list them here, e.g.
  * { src: "/photos/graham-court-night.jpg", alt: "Graham Court at night" }.
  * Empty: the band doesn't show. Never AI-made pictures.
@@ -40,6 +53,7 @@ export const HARLEM_PHOTOS: Photo[] = [];
  */
 export const LISTENER_NAV_LINKS = [
   { label: "How it works", href: "/#how-it-works" },
+  { label: "Back an artist", href: "/#back-an-artist" },
   { label: "Getting in", href: "/#getting-in" },
   { label: "Features", href: "/features" },
 ];
@@ -67,7 +81,7 @@ export const LISTENER_FOOTER_GROUPS = [
   {
     title: "Get in",
     links: [
-      { label: "Get my code", href: GET_CODE_HREF },
+      { label: "Sign up", href: UNIS_LINKS.signup },
       { label: "Join the waitlist", href: UNIS_LINKS.waitlist },
       { label: "Sponsor Harlem", href: UNIS_LINKS.sponsor },
       { label: "Unis Plus", href: helpLink("plus-what") },
@@ -79,9 +93,8 @@ export const LISTENER_SHELL = {
   site: "listeners" as const,
   navLinks: LISTENER_NAV_LINKS,
   footerGroups: LISTENER_FOOTER_GROUPS,
-  primaryCta: { label: "Sign up", href: GET_CODE_HREF },
+  primaryCta: { label: "Sign up", href: UNIS_LINKS.signup },
   secondaryCta: SHOW_LOGIN ? { label: "Log in", href: UNIS_LINKS.login } : undefined,
   crossLink: { label: "Unis for artists", href: UNIS_LINKS.artists },
-  codeSheet: { pageCode: PAGE_CODE, shops: HARLEM_SHOPS },
   cookieBanner: true,
 };
