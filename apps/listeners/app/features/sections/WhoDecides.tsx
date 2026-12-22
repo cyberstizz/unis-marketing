@@ -50,7 +50,7 @@ const LADDER: Rung[] = [
   },
   {
     award: "Unis",
-    who: "Your neighbors. One phone-verified vote per race per period, counted only where the voter lives, with plays and likes added in.",
+    who: "Your neighbors. One phone-verified artist vote and song vote per genre each period, counted only where the voter lives, with plays and likes added in.",
     unis: true,
   },
 ];
@@ -129,7 +129,7 @@ export function WhoDecides() {
                 },
                 {
                   lead: "One person, one vote",
-                  text: "Voting needs a verified phone number, and you get one vote per race per period.",
+                  text: "Voting needs a verified phone number, and you get one artist vote and one song vote per genre each period.",
                 },
                 {
                   lead: "One winner, for good",

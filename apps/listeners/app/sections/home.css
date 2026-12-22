@@ -106,3 +106,13 @@
 @media (prefers-reduced-motion: reduce) {
   .h-rings span, .h-chip, .h-wave i, .h-blocks i, .h-trio span, .h-pulse::before, .h-pulse::after { animation: none !important; }
 }
+
+/* Steps: you drive under the viaduct as the cards go by (Dec 21 2026) */
+.h-drive { position: absolute; inset: 0; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 80%, transparent); mask-image: linear-gradient(180deg, transparent, #000 18%, #000 80%, transparent); }
+.h-drive img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 80%; transform-origin: 52% 74%; will-change: transform; opacity: 0.75; }
+.h-drive::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 9, 15, 0.72), rgba(7, 9, 15, 0.25) 60%, rgba(7, 9, 15, 0.6)); }
+
+/* Closing band: the person from the hero, back in Unis blue */
+.u-band-person { position: absolute; right: -14%; top: 0; height: 100%; width: 74%; max-width: none; object-fit: cover; object-position: 60% 30%; mix-blend-mode: luminosity; opacity: 0.6; -webkit-mask-image: linear-gradient(90deg, transparent, #000 55%); mask-image: linear-gradient(90deg, transparent, #000 55%); }
+
+@media (max-width: 767px) { .u-band-person { right: -30%; width: 110%; opacity: 0.35; } }

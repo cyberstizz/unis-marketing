@@ -14,7 +14,7 @@ const GROUPS: Group[] = [
     features: [
       {
         name: "Vote where you live",
-        text: "One phone-verified vote per race per period, in your neighborhood and every place above it.",
+        text: "One artist vote and one song vote per genre each period. Each counts in your neighborhood and every place above it.",
         href: "#awards",
         link: "How winners are picked",
       },

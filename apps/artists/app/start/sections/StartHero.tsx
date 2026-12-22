@@ -46,7 +46,7 @@ export function StartHero() {
                 </div>
               </div>
               <div className="mt-4 space-y-2">
-                {["Songs", "Videos", "Photos"].map((t) => (
+                {["Songs", "Lyrics", "Photos"].map((t) => (
                   <div key={t} className="flex items-center justify-between rounded-xl bg-white/[0.06] px-3 py-2.5">
                     <span className="text-white">{t}</span>
                     <span className="text-text-muted" aria-hidden>

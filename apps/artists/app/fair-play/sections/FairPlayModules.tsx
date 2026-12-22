@@ -23,10 +23,10 @@ const ITEMS: ShowcaseItem[] = [
     ),
     body: "On Unis, songs reach your page only from your own account. There is no outside pipeline for someone else's release to slip through, so nothing lands on your page that you didn't put there.",
     checklist: [
-      { title: "Only your uploads", text: "Songs and videos on your page come from your account." },
+      { title: "Only your uploads", text: "Songs on your page come from your account." },
       {
         title: "Your comments, your call",
-        text: "Remove any comment on your own songs and videos. No moderation queue.",
+        text: "Remove any comment on your own songs. No moderation queue.",
         href: helpLink("comments-artist-delete"),
       },
       {
@@ -77,12 +77,12 @@ const ITEMS: ShowcaseItem[] = [
         Per race.
       </>
     ),
-    body: "Voting needs a verified phone number, because an email takes seconds to fake and a phone number doesn't. Each person gets one vote per race per period, and only in the places they belong to.",
+    body: "Voting needs a verified phone number, because an email takes seconds to fake and a phone number doesn't. Each person gets one artist vote and one song vote per genre each period, and only in the places they belong to.",
     checklist: [
       { title: "Phone verified", text: "A six-digit code by text, once. It takes under a minute.", href: helpLink("verification-how") },
       {
-        title: "One per race, per period",
-        text: "One daily vote, one weekly, and so on, with separate votes for songs and for artists.",
+        title: "One per genre, per period",
+        text: "One daily vote, one weekly, and so on, with one artist vote and one song vote in each genre.",
         href: helpLink("voting-basics"),
       },
       {

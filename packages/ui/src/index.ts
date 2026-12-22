@@ -48,3 +48,6 @@ export { Reveal, RevealText } from "./components/Reveal";
 
 // Dec 21 2026: real app screenshots and recordings in a phone frame
 export { APP_SHOTS, ShotFrame, ShotPhones, type ShotName } from "./components/ShotFrame";
+
+// Dec 21 2026: lit Harlem photo behind a section
+export { Scene, type SceneProps } from "./components/Scene";

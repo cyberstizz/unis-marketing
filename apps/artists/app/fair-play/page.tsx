@@ -46,7 +46,7 @@ export default function FairPlayPage() {
           },
           {
             point: "Who picks the winners",
-            us: "Plays, likes and phone-verified votes: one vote per race per period.",
+            us: "Plays, likes and phone-verified votes: one artist vote and one song vote per genre each period.",
           },
           {
             point: "Small artists' earnings",
@@ -93,7 +93,7 @@ export default function FairPlayPage() {
           {
             question: "Can fans game the vote by making extra accounts?",
             answer:
-              "Every vote needs a verified phone number, so every extra account would need its own phone. That's the point: an email takes seconds to fake, a phone number doesn't. And each account gets one vote per race per period, only in the places it belongs to.",
+              "Every vote needs a verified phone number, so every extra account would need its own phone. That's the point: an email takes seconds to fake, a phone number doesn't. And each account gets one artist vote and one song vote per genre each period, only in the places it belongs to.",
           },
         ]}
       />

@@ -10,6 +10,7 @@ import {
   PillarMarquee,
   Reveal,
   RevealText,
+  Scene,
   ShotPhones,
   SubPageShell,
   UNIS_LINKS,
@@ -59,7 +60,7 @@ function HeroCopy() {
         <a className="u-ghost" href="/revenue">How you get paid</a>
       </Reveal>
       <Reveal as="p" className="mt-5 text-[15px]" style={{ color: "var(--unis-text-3)" }} delay={0.75}>
-        Have an invite code? You&rsquo;ll enter it when you sign up.
+        You&rsquo;ll need an invite code. Anyone on Unis has one to share.
       </Reveal>
     </div>
   );
@@ -100,7 +101,9 @@ export default function ArtistsHome() {
       />
 
       {/* ───────── Launch moment ───────── */}
-      <FirstRace />
+      <Scene src="/scenes/graham-court.webp" words="right" focus="50% 55%" glow="#1d3aa8" strength={0.9}>
+        <FirstRace />
+      </Scene>
 
       {/* ───────── The real app ───────── */}
       <section className={`${CONTAINER} pb-6 pt-24 sm:pt-32`} aria-label="The real app">
@@ -122,6 +125,7 @@ export default function ArtistsHome() {
       </section>
 
       {/* ───────── Feature modules ───────── */}
+      <Scene src="/scenes/viaduct.webp" words="left" focus="50% 60%">
       <FeatureRow
         id="win-your-neighborhood"
         num="01"
@@ -141,7 +145,9 @@ export default function ArtistsHome() {
           { title: "+1 vote", note: "from Uptown Harlem", color: "#59d38c", place: "bl" },
         ]}
       />
+      </Scene>
 
+      <Scene words="right" glow="#1b5a3a">
       <FeatureRow
         id="get-paid"
         num="02"
@@ -164,9 +170,11 @@ export default function ArtistsHome() {
         ]}
         reverse
       />
+      </Scene>
 
       <RaceSteps />
 
+      <Scene src="/scenes/125th-st.webp" words="left" focus="70% 50%" glow="#5a1d8a">
       <FeatureRow
         id="know-your-fans"
         num="03"
@@ -187,8 +195,11 @@ export default function ArtistsHome() {
           { title: "Top neighborhood", note: "Uptown Harlem", color: "#93abf2", place: "tr" },
         ]}
       />
+      </Scene>
 
-      <TierLadder />
+      <Scene src="/scenes/graham-court.webp" words="center" focus="85% 30%" strength={0.6}>
+        <TierLadder />
+      </Scene>
 
       {/* ───────── Own it all ───────── */}
       <section id="own-it-all" className={`${CONTAINER} py-20 sm:py-28`}>
@@ -226,10 +237,11 @@ export default function ArtistsHome() {
         headline="Questions, answered."
         items={[
           {
-            question: "Where do I enter an invite code?",
+            question: "Do I need an invite code?",
             answer: (
               <>
-                If you have one, you enter it when you sign up on <a className="u-link" href={UNIS_LINKS.signup}>unismusic.com</a>.
+                Yes. Anyone on Unis can share theirs, or look for the Unis poster in Harlem shops. You enter it first thing when you
+                sign up on <a className="u-link" href={UNIS_LINKS.signup}>unismusic.com</a>.
               </>
             ),
           },
@@ -261,6 +273,7 @@ export default function ArtistsHome() {
 
       {/* ───────── Closing band ───────── */}
       <section className="relative overflow-hidden rounded-t-[clamp(28px,4vw,56px)] bg-brand-electric">
+        <img src="/videos/hero-artists.jpg" alt="" aria-hidden loading="lazy" className="u-band-person" />
         <div className={`${CONTAINER} relative z-[1] grid grid-cols-1 items-end gap-10 py-24 sm:py-32 md:grid-cols-[1.4fr_1fr]`}>
           <RevealText className="m-0 text-[clamp(48px,7.6vw,112px)] font-black leading-[0.9] tracking-[-0.055em]" stagger={0.08}>
             Be in Harlem&rsquo;s <span className="u-serif" style={{ color: "#fff" }}>first race.</span>

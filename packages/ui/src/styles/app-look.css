@@ -381,3 +381,22 @@
 .uck__text { margin-top: 6px !important; font-size: 14px; line-height: 1.5; color: var(--unis-text-2); }
 .uck__row { margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .uck__row .u-btn, .uck__row .u-ghost { min-height: 46px; padding: 0 16px; font-size: 15px; }
+
+/* ── Scene: a lit Harlem photo behind a section (Dec 21 2026) ── */
+.u-scene { position: relative; isolation: isolate; }
+.u-scene__stage {
+  position: absolute;
+  inset: -90px 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 78%, transparent 100%);
+}
+.u-scene__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+.u-scene__shade { position: absolute; inset: 0; }
+.u-scene__glow { position: absolute; inset: 0; opacity: 0.42; mix-blend-mode: screen; }
+@media (max-width: 767px) {
+  /* Words run the full width on phones, so the shade does too. */
+  .u-scene__shade { background: linear-gradient(180deg, rgba(7, 9, 15, 0.5), rgba(7, 9, 15, 0.74)) !important; }
+}

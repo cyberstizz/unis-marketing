@@ -133,7 +133,7 @@ function YourTurn() {
 
 function Head({ bar }: { bar?: ReactNode }) {
   return (
-    <div className="mx-auto mb-10 flex w-full max-w-[1200px] items-end justify-between gap-8 px-5 sm:px-10">
+    <div className="relative mx-auto mb-10 flex w-full max-w-[1200px] items-end justify-between gap-8 px-5 sm:px-10">
       <div>
         <Reveal as="p" className="u-eyebrow" y={16}>How a race works</Reveal>
         <RevealText className="u-h2 mt-3" delay={0.1}>
@@ -159,9 +159,12 @@ export function RaceSteps() {
 
   if (!wide || reduce) {
     return (
-      <section id="how-a-race-works" className="py-16 sm:py-24" aria-label="How a race works">
+      <section id="how-a-race-works" className="relative py-16 sm:py-24" aria-label="How a race works">
+        <div className="h-drive" aria-hidden>
+          <img src="/scenes/viaduct.webp" alt="" loading="lazy" />
+        </div>
         <Head />
-        <div className="h-snap">
+        <div className="h-snap relative">
           {STEPS.map((s) => (
             <Card key={s.n} step={s} />
           ))}
@@ -179,6 +182,7 @@ function Pinned() {
   const [max, setMax] = useState(0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const x = useTransform(scrollYProgress, [0, 1], [0, -max]);
+  const drive = useTransform(scrollYProgress, [0, 1], [1.02, 1.5]);
   const bar = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   useEffect(() => {
@@ -198,6 +202,9 @@ function Pinned() {
   return (
     <section ref={ref} id="how-a-race-works" aria-label="How a race works" className="relative" style={{ height: "320vh" }}>
       <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden">
+        <div className="h-drive" aria-hidden>
+          <motion.img src="/scenes/viaduct.webp" alt="" loading="lazy" style={{ scale: drive }} />
+        </div>
         <Head
           bar={
             <div className="mb-3 h-[3px] w-[220px] shrink-0 overflow-hidden rounded-full" style={{ background: "var(--unis-line-strong)" }}>
@@ -205,7 +212,7 @@ function Pinned() {
             </div>
           }
         />
-        <motion.div ref={track} className="flex w-max gap-5 px-5 sm:px-10" style={{ x }}>
+        <motion.div ref={track} className="relative flex w-max gap-5 px-5 sm:px-10" style={{ x }}>
           {STEPS.map((s) => (
             <Card key={s.n} step={s} />
           ))}

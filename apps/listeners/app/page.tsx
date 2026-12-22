@@ -11,6 +11,7 @@ import {
   PillarMarquee,
   Reveal,
   RevealText,
+  Scene,
   ShotPhones,
   SubPageShell,
   UNIS_LINKS,
@@ -130,7 +131,9 @@ export default function ListenersHome() {
       />
 
       {/* ───────── Launch moment ───────── */}
-      <FirstVote />
+      <Scene src="/scenes/graham-court.webp" words="right" focus="50% 55%" glow="#1d3aa8" strength={0.9}>
+        <FirstVote />
+      </Scene>
 
       {/* ───────── Your own Harlem photos (shows once HARLEM_PHOTOS has any) ───────── */}
       <PhotoBand photos={HARLEM_PHOTOS} caption="Shot in Harlem. Built for Harlem." />
@@ -155,6 +158,7 @@ export default function ListenersHome() {
       </section>
 
       {/* ───────── Feature modules ───────── */}
+      <Scene src="/scenes/viaduct.webp" words="left" focus="50% 60%">
       <FeatureRow
         id="how-it-works"
         num="01"
@@ -163,7 +167,7 @@ export default function ListenersHome() {
         body="Uptown and Downtown Harlem each have their own charts, live all day. What your neighbors play and vote for is what rises, from Song of the Day up to Song of the Year."
         bullets={[
           { title: "Charts for your part of Harlem.", body: "Uptown, Downtown and all of Harlem, live all day." },
-          { title: "Your vote counts where you live.", body: "One phone-verified vote per race per period." },
+          { title: "Your vote counts where you live.", body: "One artist vote and one song vote per genre each period, phone-verified." },
           { title: "Nobody can pay to rank or win.", body: "The only paid spots on Unis are labeled ad slots." },
         ]}
         link={{ label: "How voting works", href: helpLink("voting") }}
@@ -172,7 +176,9 @@ export default function ListenersHome() {
         halo="#1d3aa8"
         chips={[{ title: "+1 vote", note: "Uptown Harlem · Song of the Day", color: "#59d38c", place: "bl" }]}
       />
+      </Scene>
 
+      <Scene words="right" glow="#5a1d8a">
       <FeatureRow
         id="back-an-artist"
         num="02"
@@ -195,9 +201,11 @@ export default function ListenersHome() {
         ]}
         reverse
       />
+      </Scene>
 
       <VoteSteps />
 
+      <Scene src="/scenes/125th-st.webp" words="left" focus="70% 50%" glow="#1b5a3a">
       <FeatureRow
         id="bring-your-people"
         num="03"
@@ -214,6 +222,7 @@ export default function ListenersHome() {
         halo="#1b5a3a"
         chips={[{ title: "Your friend joined", note: "with your invite code", color: "#59d38c", place: "tr" }]}
       />
+      </Scene>
 
       {/* ───────── More on Unis ───────── */}
       <section className={`${CONTAINER} py-20 sm:py-28`} aria-label="More on Unis">
@@ -259,6 +268,7 @@ export default function ListenersHome() {
       </section>
 
       {/* ───────── Getting in ───────── */}
+      <Scene src="/scenes/graham-court.webp" words="center" focus="85% 30%" strength={0.7}>
       <section id="getting-in" className={`${CONTAINER} pb-20 sm:pb-28`}>
         <Reveal className="u-card flex flex-col gap-10 p-7 sm:p-12 md:flex-row md:items-center" y={40}>
           <div className="min-w-0 flex-1">
@@ -276,6 +286,7 @@ export default function ListenersHome() {
           </ol>
         </Reveal>
       </section>
+      </Scene>
 
       {/* ───────── FAQ ───────── */}
       <FaqList
@@ -309,6 +320,7 @@ export default function ListenersHome() {
 
       {/* ───────── Closing band ───────── */}
       <section className="relative overflow-hidden rounded-t-[clamp(28px,4vw,56px)] bg-brand-electric">
+        <img src="/videos/hero-listeners.jpg" alt="" aria-hidden loading="lazy" className="u-band-person" />
         <div className={`${CONTAINER} relative z-[1] grid grid-cols-1 items-end gap-10 py-24 sm:py-32 md:grid-cols-[1.4fr_1fr]`}>
           <RevealText className="m-0 text-[clamp(48px,7.6vw,112px)] font-black leading-[0.9] tracking-[-0.055em]" stagger={0.08}>
             Harlem decides. <span className="u-serif" style={{ color: "#fff" }}>Be one of them.</span>

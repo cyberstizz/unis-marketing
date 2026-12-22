@@ -16,7 +16,7 @@ const ITEMS: ShowcaseItem[] = [
     id: "step-sign-up",
     label: "1 · Sign up",
     headline: <>Sign up as an artist.</>,
-    body: "Create your account at unismusic.com and choose Artist. It's free. In Harlem, your account is ready for launch day. Anywhere else, join the waitlist and your username is saved.",
+    body: "Create your account at unismusic.com with an invite code and choose Artist. It's free. In Harlem, your account is ready for launch day. Anywhere else, join the waitlist and your username is saved.",
     checklist: [
       { title: "Free to join", text: "No fee to sign up, upload or stay listed." },
       { title: "Pick your race", text: "Rap, Rock or Pop. Every song competes in one of the three.", href: helpLink("sounds-what") },
@@ -42,7 +42,7 @@ const ITEMS: ShowcaseItem[] = [
     checklist: [
       { title: "Sound and mood tags", text: "A subgenre, an optional second one, one or two moods, and the language.", href: helpLink("sounds-tagging") },
       { title: "Clean versions too", text: "A clean version uploaded right after the explicit one gets the same tags automatically.", href: helpLink("sounds-tagging") },
-      { title: "More any time", text: "Upload new songs and videos from your dashboard whenever they're ready." },
+      { title: "More any time", text: "Upload new songs from your dashboard whenever they're ready." },
       { title: "Songs you control", text: "No publisher, no covers, no uncleared samples. You confirm it with a checkbox on every upload.", href: helpLink("upload-rights-which") },
     ],
     visual: <UploadScreen />,
@@ -51,10 +51,10 @@ const ITEMS: ShowcaseItem[] = [
     id: "step-page",
     label: "3 · Your page",
     headline: <>Make your page yours.</>,
-    body: "Add a photo, your story and the song people should hear first. Then fill it out with photos, videos, lyrics and your links.",
+    body: "Add a photo, your story and the song people should hear first. Then fill it out with photos, lyrics and your links.",
     checklist: [
       { title: "Featured song", text: "The first track people see and hear on your page." },
-      { title: "Video, no waitlist", text: "Upload performances and music videos of your own songs from your dashboard." },
+      { title: "Covers that move", text: "Add a short looping motion cover to any song from your dashboard." },
       { title: "Your links", text: "Instagram, TikTok, X, YouTube and a contact email." },
     ],
     visual: <PageScreen />,

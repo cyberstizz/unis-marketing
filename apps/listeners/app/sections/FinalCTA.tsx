@@ -1,7 +1,7 @@
 import { ThreeDoors, UNIS_LINKS } from "@unis/ui";
 
 /**
- * Closing call to action. Unis isn't invite-only, and the old "find a code
+ * Closing call to action. Unis is invite-only (Dec 22 2026). The old "find a code
  * near you" store map is gone: it listed real Harlem businesses that never
  * agreed to take part. Shop owners now come in through Sponsor Harlem.
  */
@@ -15,12 +15,12 @@ export function FinalCTA() {
           <span className="chrome-text">your neighborhood?</span>
         </>
       }
-      body="Signup is open in Harlem now. Your account is ready the day Unis opens."
+      body="Sign-up is open in Harlem with an invite code. Your account is ready the day Unis opens."
       doors={[
         {
           title: "Live in Harlem?",
           description:
-            "Sign up now and pick the artist you'll back on the way in. Have a friend's code? Add it when you sign up.",
+            "Get a code from anyone on Unis or a Harlem shop poster, then pick the artist you'll back on the way in.",
           cta: { label: "Sign up", href: UNIS_LINKS.signup },
           featured: true,
         },

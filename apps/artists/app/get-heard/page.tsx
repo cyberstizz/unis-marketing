@@ -93,7 +93,7 @@ export default function GetHeardPage() {
           {
             question: "Can my fans vote for me every day?",
             answer:
-              "Each person gets one vote per race per period: one in the daily race, one in the weekly, and so on, with separate votes for songs and for artists. Voting needs a verified phone number.",
+              "In each genre, each person gets one artist vote and one song vote per period: one for the day, one for the week, and so on. Voting needs a verified phone number.",
           },
           {
             question: "Can I keep pitching to Spotify?",
