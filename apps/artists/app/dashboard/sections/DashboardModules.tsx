@@ -61,7 +61,7 @@ const ITEMS: ShowcaseItem[] = [
   },
   {
     id: "block-by-block",
-    label: "Block by block",
+    label: "Place by place",
     headline: (
       <>
         Your city,

@@ -41,7 +41,7 @@ const MORE = [
     color: "#93abf2",
   },
   {
-    title: "Playlists that belong to the block.",
+    title: "Playlists that belong to Harlem.",
     body: "Anyone can suggest a song to a community playlist, and the neighborhood votes on what stays.",
     href: "/features#playlists",
     link: "How playlists work",
@@ -147,7 +147,7 @@ export default function ListenersHome() {
               This is what <span className="u-serif">Harlem</span> will use.
             </RevealText>
             <Reveal as="p" className="u-lede mt-4 max-w-[460px]" delay={0.3}>
-              Every screen on this page is the Unis app: the vote, the charts, the artists on your block and the code
+              Every screen on this page is the Unis app: the vote, the charts, the artists in your neighborhood and the code
               that brings your friends in.
             </Reveal>
           </div>
@@ -163,7 +163,7 @@ export default function ListenersHome() {
         id="how-it-works"
         num="01"
         eyebrow="Rep your neighborhood"
-        title={<>Your block <span className="u-serif">has a sound.</span></>}
+        title={<>Harlem <span className="u-serif">has a sound.</span></>}
         body="Uptown and Downtown Harlem each have their own charts, live all day. What your neighbors play and vote for is what rises, from Song of the Day up to Song of the Year."
         bullets={[
           { title: "Charts for your part of Harlem.", body: "Uptown, Downtown and all of Harlem, live all day." },

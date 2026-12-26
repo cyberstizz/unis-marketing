@@ -37,7 +37,7 @@ export function PermanentRecord() {
           <p className="text-text-secondary text-body-lg">
             Every Unis award, in every place, for every period, stays on the
             record. In 2056, your grandchildren will be able to look up what
-            you won on what block in 2026. Nothing expires.
+            you won in what neighborhood in 2026. Nothing expires.
           </p>
         </motion.div>
 

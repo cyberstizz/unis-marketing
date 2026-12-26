@@ -11,10 +11,10 @@ import { DashboardModules } from "./sections/DashboardModules";
 export const metadata: Metadata = {
   title: "Know your fans — Unis for Artists",
   description:
-    "Every supporter by name, your fans block by block, every song's sales, and one message to all of them. The Unis artist dashboard, free with every artist account.",
+    "Every supporter by name, your fans neighborhood by neighborhood, every song's sales, and one message to all of them. The Unis artist dashboard, free with every artist account.",
   openGraph: {
     title: "Know every fan by name — Unis for Artists",
-    description: "Every supporter by name, your fans block by block, and one message to all of them.",
+    description: "Every supporter by name, your fans neighborhood by neighborhood, and one message to all of them.",
     type: "article",
     url: "https://artists.unismusic.com/dashboard",
   },

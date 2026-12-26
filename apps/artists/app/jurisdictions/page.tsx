@@ -13,7 +13,7 @@ import { JurisdictionsFinalCTA } from "./sections/JurisdictionsFinalCTA";
 export const metadata: Metadata = {
   title: "Jurisdictions — Unis for Artists",
   description:
-    "The first music platform where your neighborhood is on the map. Compete in every place you belong to, from your block to all of Unis, with awards that stay on the record. Opening first in Harlem.",
+    "The first music platform where your neighborhood is on the map. Compete in every place you belong to, from Uptown Harlem to all of Unis, with awards that stay on the record. Opening first in Harlem.",
   openGraph: {
     title: "Jurisdictions — Unis for Artists",
     description:

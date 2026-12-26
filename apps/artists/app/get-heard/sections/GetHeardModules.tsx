@@ -238,7 +238,7 @@ function PointsVisual() {
 }
 
 const UP_NEXT = [
-  { title: "Same sound, your block", place: "Uptown Harlem", local: true },
+  { title: "Same sound, same neighborhood", place: "Uptown Harlem", local: true },
   { title: "Same sound, next door", place: "Downtown Harlem", local: true },
   { title: "Another song by this artist", place: "Uptown Harlem", local: true },
   { title: "Same sound, further out", place: "Manhattan", local: false },

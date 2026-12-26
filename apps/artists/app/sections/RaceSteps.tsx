@@ -28,7 +28,7 @@ const STEPS: Step[] = [
   },
   {
     n: "STEP 02",
-    title: "Your block listens.",
+    title: "Harlem listens.",
     body: "People who live around you find you in their feed and charts.",
     bg: "linear-gradient(170deg, #3a1650, #0c1018 70%)",
     vis: (

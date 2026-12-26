@@ -61,7 +61,7 @@ export function WhoDecides() {
       <div className="mx-auto" style={{ maxWidth: "var(--max-w)" }}>
         <SectionEyebrow>Voting and awards</SectionEyebrow>
         <h2 className="font-display font-semibold text-white mt-6 leading-[0.95] tracking-[-0.04em] text-[clamp(38px,4.6vw,68px)] max-w-[20ch]">
-          Big awards are decided far away. Unis awards are decided on your block.
+          Big awards are decided far away. Unis awards are decided in Harlem.
         </h2>
         <p className="text-text-secondary text-[clamp(17px,1.4vw,20px)] leading-[1.6] mt-6 max-w-[60ch]">
           Nothing wrong with the GRAMMYs. They answer a different question: what does the industry think? Unis asks

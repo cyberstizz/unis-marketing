@@ -7,7 +7,7 @@ import { useRef } from "react";
 /**
  * "Eight shots, not one" for the artists home (Dec 20 2026). Uptown Harlem's
  * real chain of places (jurisdictions/data.ts, HARLEM_UPTOWN), drawn as a
- * ladder that fills from your block up to all of Unis as you scroll.
+ * ladder that fills from Uptown Harlem up to all of Unis as you scroll.
  */
 
 const CHAIN = [
@@ -37,7 +37,7 @@ export function TierLadder() {
           </RevealText>
           <Reveal as="p" className="u-lede mt-4 max-w-[480px]" delay={0.3}>
             An Uptown Harlem artist competes in eight places at once, from Uptown Harlem itself up to all of Unis.
-            Every vote, play and like on your block also counts in every place above it, so a local favorite climbs
+            Every vote, play and like in Uptown Harlem also counts in every place above it, so a local favorite climbs
             on its own.
           </Reveal>
           <Reveal as="p" className="mt-6 text-[15px]" delay={0.4}>
@@ -77,7 +77,7 @@ export function TierLadder() {
                   />
                   <span className="text-[17px] font-bold tracking-[-0.01em]">{place}</span>
                   <span className="text-[12.5px] font-semibold" style={{ color: "var(--unis-text-3)" }}>
-                    {top ? "All of Unis" : home ? "Your block" : `Tier ${i + 1}`}
+                    {top ? "All of Unis" : home ? "Your neighborhood" : `Tier ${i + 1}`}
                   </span>
                 </motion.li>
               );

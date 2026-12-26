@@ -49,7 +49,7 @@ function HeroCopy() {
         <AfterLaunch>Open now in Harlem</AfterLaunch>
       </Reveal>
       <RevealText as="h1" className="u-h1 mt-5" delay={0.15} stagger={0.07}>
-        Get heard <span className="u-serif block">on your block.</span>
+        Get heard <span className="u-serif block">in Harlem.</span>
       </RevealText>
       <Reveal as="p" className="u-lede mt-5 max-w-[540px]" delay={0.45}>
         Put your music in front of the people who live around you. They vote, every day, on who&rsquo;s best. Win

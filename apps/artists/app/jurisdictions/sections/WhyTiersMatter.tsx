@@ -32,7 +32,7 @@ export function WhyTiersMatter() {
           <ul className="space-y-6">
             <CheckBullet title="Eight shots, not one." delay={0}>
               An Uptown Harlem artist competes in eight places at once, from
-              Uptown Harlem itself up to all of Unis. You can win on your block
+              Uptown Harlem itself up to all of Unis. You can win in Harlem
               before you chart in your city. Each win is real, recorded, and
               public.
             </CheckBullet>

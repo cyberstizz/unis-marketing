@@ -19,7 +19,7 @@ export function Playlists() {
     <FeatureSection
       id="playlists"
       eyebrow="Playlists"
-      headline="Three kinds of playlists. One belongs to the block."
+      headline="Three kinds of playlists. One belongs to the neighborhood."
       body={
         <p>
           Make your own, follow other people&rsquo;s, or help build your neighborhood&rsquo;s. Plays from any playlist

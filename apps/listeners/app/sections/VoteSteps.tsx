@@ -23,7 +23,7 @@ const POINTS: [string, string, string][] = [
 const STEPS: Step[] = [
   {
     n: "STEP 01",
-    title: "Listen to your block.",
+    title: "Listen to Harlem.",
     body: "Your feed and charts are full of artists who live around you, live all day.",
     bg: "linear-gradient(170deg, #1a2550, #0c1018 70%)",
     vis: (
@@ -146,7 +146,7 @@ function Head({ bar }: { bar?: ReactNode }) {
       <div>
         <Reveal as="p" className="u-eyebrow" y={16}>How a winner is picked</Reveal>
         <RevealText className="u-h2 mt-3" delay={0.1}>
-          Your block votes. <span className="u-serif">One artist wins.</span>
+          Harlem votes. <span className="u-serif">One artist wins.</span>
         </RevealText>
       </div>
       {bar}

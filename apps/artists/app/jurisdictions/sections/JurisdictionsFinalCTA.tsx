@@ -21,7 +21,7 @@ export function JurisdictionsFinalCTA() {
         style={{ maxWidth: "880px" }}
       >
         <h2 className="font-display font-semibold text-white leading-[0.95] tracking-[-0.04em] text-[clamp(40px,5.5vw,84px)] mb-8">
-          Own your block.
+          Own Harlem.
           <br />
           <span className="chrome-text">
             Then own the next one up.
